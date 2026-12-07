@@ -21,6 +21,37 @@ treated as unknown. AX button presses can invoke the fixture while backgrounded;
 the fixture now waits for activation before enabling Secure Input so the OS can
 attribute the request to the intended process.
 
+Confirmed-quit checks use fake application handles and never close real user
+applications. They cover cancellation, ownership changing while the dialog is
+open, Secure Input ending, process exit/relaunch and PID reuse. A successful
+request is not assumed to mean the application has exited. Only normal quit
+requests are sent; loginwindow, MKey and non-application processes are excluded.
+
+The iCloud Passwords browser helper (`PasswordManagerBrowserExtensionHelper`,
+started by Chrome, Edge, Brave or Firefox as a native messaging host) can keep
+Secure Input on after autofill. While Secure Input is on, MKey lists running
+helpers for this user by name, exact `/System/…` bundle path and start time.
+macOS may report the browser or the frontmost app instead of this background
+helper, so **Khởi động lại Mật khẩu iCloud** is offered whenever a helper runs
+(never for loginwindow). It needs no confirmation: SIGTERM first, then SIGKILL
+only if the same helper run is still alive and Secure Input is still on after
+about two seconds. The browser starts a new helper when the extension is next
+used. Restart checks use fake helper lists and signals; they cover PID reuse,
+early exit, Secure Input ending during the wait and failed signals. macOS kills
+the helper when it is started outside a browser, so the end-to-end check needs
+Chrome with the extension: autofill a password, confirm MKey names
+“Mật khẩu iCloud”, click the button, then confirm Secure Input ends and the
+extension still fills passwords afterwards.
+
+`SecureInputQuitPreview.swift` can be built as a separate test app with
+`SecureInputOwner.swift`, `SecureInputQuitController.swift` and the production
+`Views/SecureInputQuitButton.swift`. Put the isolated fixture's PID in the
+preview's `FixturePID` Info.plist key. The preview checks its bundle identifier
+before exposing the button. Verify **Hủy** and Escape dismiss the dialog while
+leaving the fixture running; Return must never confirm a quit. Clicking
+**Thoát ứng dụng** sends a normal quit request. No system Secure Input request
+is needed for this test.
+
 For UI QA, compile `tests/SecureInputFixture.swift` as a separate AppKit test app:
 
 ```sh

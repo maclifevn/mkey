@@ -77,6 +77,7 @@ struct MenuContent: View {
     var body: some View {
         if state.inputMonitoringStatus == .secureInput {
             Label(state.inputMonitoringStatus.title(owner: state.secureInputOwner), systemImage: "lock.fill")
+            SecureInputQuitButton(owner: state.secureInputOwner)
             Button("Xem cách khôi phục…") { open(.system) }
             Divider()
         }

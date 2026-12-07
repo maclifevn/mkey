@@ -26,6 +26,10 @@ struct SystemPage: View {
                 Text(state.inputMonitoringStatus.detail(owner: state.secureInputOwner))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                if state.inputMonitoringStatus == .secureInput,
+                   let owner = state.secureInputOwner, owner.hasSecureInputActions {
+                    SecureInputQuitButton(owner: owner)
+                }
             }
 
             Section("Khởi động") {

@@ -47,10 +47,13 @@ enum InputMonitoringStatus: Equatable {
         if owner.isLoginWindow {
             return "Phiên đăng nhập macOS (loginwindow) đang giữ Secure Input. Hãy hoàn tất đăng nhập hoặc mở khóa macOS. Nếu vẫn bị chặn sau khi đã vào màn hình làm việc, hãy lưu công việc rồi đăng xuất và đăng nhập lại. MKey sẽ tự hoạt động lại khi Secure Input tắt."
         }
-        if owner.isApplication {
-            return "macOS báo “\(owner.name)” (PID \(owner.processIdentifier)) đang giữ Secure Input nên MKey tạm thời không nhận được phím. Hãy rời ô mật khẩu hoặc đóng cửa sổ đăng nhập của ứng dụng này. Nếu vẫn bị chặn, hãy thoát rồi mở lại “\(owner.name)”. MKey sẽ tự hoạt động lại khi Secure Input tắt."
+        if owner.isPasswordsHelper {
+            return "Tiến trình nền của tiện ích Mật khẩu iCloud trên trình duyệt (\(PasswordsHelper.executableName), PID \(owner.processIdentifier)) đang giữ Secure Input, thường sau khi tự điền mật khẩu. \(Self.passwordsHelperRestartAdvice) MKey sẽ tự hoạt động lại khi Secure Input tắt."
         }
-        return "macOS báo tiến trình “\(owner.name)” (PID \(owner.processIdentifier)) đang giữ Secure Input. Hãy hoàn tất hoặc đóng cửa sổ đăng nhập. MKey sẽ tự hoạt động lại khi Secure Input tắt."
+        if owner.isApplication {
+            return "macOS báo “\(owner.name)” (PID \(owner.processIdentifier)) đang giữ Secure Input nên MKey tạm thời không nhận được phím. Hãy rời ô mật khẩu hoặc đóng cửa sổ đăng nhập của ứng dụng này. \(Self.passwordsHelperHint(owner))Nếu vẫn bị chặn, hãy thoát rồi mở lại “\(owner.name)”. MKey sẽ tự hoạt động lại khi Secure Input tắt."
+        }
+        return "macOS báo tiến trình “\(owner.name)” (PID \(owner.processIdentifier)) đang giữ Secure Input. Hãy hoàn tất hoặc đóng cửa sổ đăng nhập. \(Self.passwordsHelperHint(owner))MKey sẽ tự hoạt động lại khi Secure Input tắt."
     }
 
     func bannerDetail(owner: SecureInputOwner?) -> String {
@@ -58,8 +61,20 @@ enum InputMonitoringStatus: Equatable {
         guard let owner else {
             return "Hãy rời ô mật khẩu hoặc đóng cửa sổ đăng nhập. MKey sẽ tự hoạt động lại khi Secure Input tắt."
         }
+        if owner.isPasswordsHelper {
+            return "Tiện ích Mật khẩu iCloud trên trình duyệt vẫn giữ Secure Input sau khi tự điền mật khẩu. \(Self.passwordsHelperRestartAdvice)"
+        }
         if owner.isLoginWindow || !owner.isApplication { return detail(owner: owner) }
-        return "Hãy rời ô mật khẩu hoặc đóng cửa sổ đăng nhập của “\(owner.name)”. Nếu vẫn bị chặn, hãy thoát rồi mở lại ứng dụng này. MKey sẽ tự hoạt động lại khi Secure Input tắt."
+        return "Hãy rời ô mật khẩu hoặc đóng cửa sổ đăng nhập của “\(owner.name)”. \(Self.passwordsHelperHint(owner))Nếu vẫn bị chặn, hãy thoát rồi mở lại ứng dụng này. MKey sẽ tự hoạt động lại khi Secure Input tắt."
+    }
+
+    private static let passwordsHelperRestartAdvice = "Bấm “\(PasswordsHelper.restartTitle)” để nhả Secure Input. Trình duyệt sẽ tự mở lại tiện ích khi bạn dùng, có thể hỏi lại mã xác minh."
+
+    // macOS may name the browser or the frontmost app for a request the
+    // background helper made, so suggest the low-cost restart first.
+    private static func passwordsHelperHint(_ owner: SecureInputOwner) -> String {
+        guard owner.canRestartPasswordsHelper else { return "" }
+        return "Nếu bạn vừa dùng tiện ích Mật khẩu iCloud trên trình duyệt, hãy thử “\(PasswordsHelper.restartTitle)” trước. "
     }
 }
 

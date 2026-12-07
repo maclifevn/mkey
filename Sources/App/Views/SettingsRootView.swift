@@ -167,13 +167,15 @@ private struct InputStatusBanner: View {
                 Text(status.bannerDetail(owner: owner))
                     .font(.footnote).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                SecureInputQuitButton(owner: status == .secureInput ? owner : nil)
+                    .padding(.top, 4)
             }
             Spacer(minLength: 0)
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: AppStyle.controlCornerRadius))
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
     }
 }
 

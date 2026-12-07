@@ -50,6 +50,53 @@ struct SecureInputOwnerTests {
         check(blocked.title(owner: nil) == blocked.title, "unknown owner keeps generic title")
         check(InputMonitoringStatus.ready.title(owner: browser) == InputMonitoringStatus.ready.title,
               "ready state cannot display a stale application name")
+
+        // iCloud Passwords browser helper (fake helper lists; no process is touched).
+        let cryptex = "/System/Cryptexes/App/System/Library/CoreServices/PasswordManagerBrowserExtensionHelper.app/Contents/MacOS/PasswordManagerBrowserExtensionHelper"
+        check(PasswordsHelper.isHelperExecutable(cryptex) &&
+              PasswordsHelper.isHelperExecutable(cryptex.replacingOccurrences(of: "/System/Cryptexes/", with: "/System/Volumes/Preboot/Cryptexes/")),
+              "recognises the system helper through either cryptex path")
+        for path in ["/Applications/PasswordManagerBrowserExtensionHelper.app/Contents/MacOS/PasswordManagerBrowserExtensionHelper",
+                     "/System/Library/CoreServices/PasswordManagerBrowserExtensionHelper.app/Contents/MacOS/Other",
+                     "/System/PasswordManagerBrowserExtensionHelper"] {
+            check(!PasswordsHelper.isHelperExecutable(path), "rejects a helper name outside the system bundle layout")
+        }
+        check(PasswordsHelper.process(for: getpid()) == nil && PasswordsHelper.process(for: getppid()) == nil &&
+              PasswordsHelper.process(for: 0) == nil, "ordinary processes are not helpers")
+        check(PasswordsHelper.running().allSatisfy(PasswordsHelper.isRunning), "live scan returns only verified helpers")
+
+        let parent = getppid()
+        let fake = PasswordsHelperProcess(processIdentifier: parent, startTime: 1)
+        if let helperOwner = SecureInputOwnerResolver.owner(for: parent, passwordsHelpers: { [fake] }) {
+            check(helperOwner.name == PasswordsHelper.displayName && helperOwner.isPasswordsHelper &&
+                  !helperOwner.isApplication && !helperOwner.canRequestQuit && helperOwner.canRestartPasswordsHelper,
+                  "a helper owner gets a readable name and a restart, not quit")
+            check(blocked.title(owner: helperOwner).contains("Mật khẩu iCloud") &&
+                  blocked.detail(owner: helperOwner).contains(PasswordsHelper.restartTitle) &&
+                  blocked.detail(owner: helperOwner).contains("PID \(parent)") &&
+                  blocked.bannerDetail(owner: helperOwner).contains(PasswordsHelper.restartTitle),
+                  "helper guidance names the restart action")
+        } else {
+            check(false, "parent process resolves as a helper owner")
+        }
+        let other = PasswordsHelperProcess(processIdentifier: 99_999, startTime: 1)
+        if let withHelper = SecureInputOwnerResolver.owner(for: parent, passwordsHelpers: { [other] }) {
+            check(!withHelper.isPasswordsHelper && withHelper.passwordsHelpers == [other] && withHelper.canRestartPasswordsHelper,
+                  "another reported owner still lists running helpers")
+        } else {
+            check(false, "parent process resolves as an owner")
+        }
+        let browserWithHelper = SecureInputOwner(processIdentifier: 123, name: "Google Chrome", isApplication: true,
+                                                 isLoginWindow: false, passwordsHelpers: [other])
+        check(blocked.detail(owner: browserWithHelper).contains(PasswordsHelper.restartTitle) &&
+              blocked.bannerDetail(owner: browserWithHelper).contains(PasswordsHelper.restartTitle) &&
+              blocked.detail(owner: browserWithHelper).contains("thoát rồi mở lại"),
+              "browser owner suggests the helper restart before quitting")
+        check(!blocked.detail(owner: browser).contains(PasswordsHelper.restartTitle) &&
+              !blocked.bannerDetail(owner: browser).contains(PasswordsHelper.restartTitle),
+              "no helper advice when no helper is running")
+        check(SecureInputOwnerResolver.owner(for: parent, passwordsHelpers: { [] })?.passwordsHelpers.isEmpty == true,
+              "no helper listed when none runs")
         print("PASS: \(checks) Secure Input owner checks")
     }
 }

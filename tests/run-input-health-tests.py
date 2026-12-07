@@ -17,6 +17,9 @@ with tempfile.TemporaryDirectory(prefix='mkey-input-health-') as temporary:
     run('xcrun', 'swiftc', 'Sources/App/SecureInputOwner.swift', 'Sources/App/InputHealthMonitor.swift',
         'tests/SecureInputOwnerTests.swift', '-o', work / 'owner-tests')
     run(work / 'owner-tests')
+    run('xcrun', 'swiftc', 'Sources/App/SecureInputOwner.swift', 'Sources/App/SecureInputQuitController.swift',
+        'tests/SecureInputQuitControllerTests.swift', '-o', work / 'quit-tests')
+    run(work / 'quit-tests')
     common = ['-std=c++17', '-I', root / 'Sources/Engine', '-I', root / 'Sources/Platform']
     run('xcrun', 'clang++', *common, '-fobjc-arc',
         '-DCGEventTapCreate=TestTapCreate', '-DCGEventTapIsEnabled=TestTapIsEnabled',
