@@ -95,7 +95,6 @@ final class AppState: ObservableObject {
     @Published var quickTelex: Bool { didSet { set("QuickTelex", &vQuickTelex, quickTelex) } }
     @Published var restoreIfWrongSpelling: Bool { didSet { set("RestoreIfInvalidWord", &vRestoreIfWrongSpelling, restoreIfWrongSpelling) } }
     @Published var fixRecommendBrowser: Bool { didSet { set("FixRecommendBrowser", &vFixRecommendBrowser, fixRecommendBrowser) } }
-    @Published var fixChromiumBrowser: Bool { didSet { set("vFixChromiumBrowser", &vFixChromiumBrowser, fixChromiumBrowser) } }
     @Published var upperCaseFirstChar: Bool { didSet { set("UpperCaseFirstChar", &vUpperCaseFirstChar, upperCaseFirstChar) } }
     @Published var tempOffSpelling: Bool { didSet { set("vTempOffSpelling", &vTempOffSpelling, tempOffSpelling) } }
     @Published var allowZFWJ: Bool { didSet { set("vAllowConsonantZFWJ", &vAllowConsonantZFWJ, allowZFWJ) } }
@@ -211,7 +210,7 @@ final class AppState: ObservableObject {
         quickTelex = defaults.integer(forKey: "QuickTelex") != 0
         restoreIfWrongSpelling = defaults.integer(forKey: "RestoreIfInvalidWord") != 0
         fixRecommendBrowser = defaults.integer(forKey: "FixRecommendBrowser") != 0
-        fixChromiumBrowser = defaults.integer(forKey: "vFixChromiumBrowser") != 0
+        defaults.removeObject(forKey: "vFixChromiumBrowser") // option removed: it made Chrome typing worse
         upperCaseFirstChar = defaults.integer(forKey: "UpperCaseFirstChar") != 0
         tempOffSpelling = defaults.integer(forKey: "vTempOffSpelling") != 0
         allowZFWJ = defaults.integer(forKey: "vAllowConsonantZFWJ") != 0
@@ -327,7 +326,7 @@ final class AppState: ObservableObject {
     func resetToDefaults() {
         let keys = ["InputMethod", "InputType", "CodeTable", "Spelling", "ModernOrthography",
                     "FreeMark", "QuickTelex", "RestoreIfInvalidWord", "FixRecommendBrowser",
-                    "vFixChromiumBrowser", "UpperCaseFirstChar", "vTempOffSpelling",
+                    "UpperCaseFirstChar", "vTempOffSpelling",
                     "vAllowConsonantZFWJ", "vQuickStartConsonant", "vQuickEndConsonant",
                     "vTempOffOpenKey", "vOtherLanguage", "vFixSpotlight", "vUseAXReplacement", "axIncludeApps", "axExcludeApps", "UseMacro", "UseMacroInEnglishMode",
                     "vAutoCapsMacro", "UseSmartSwitchKey", "vRememberCode", "SendKeyStepByStep",
@@ -346,7 +345,6 @@ final class AppState: ObservableObject {
         quickTelex = false
         restoreIfWrongSpelling = false
         fixRecommendBrowser = true
-        fixChromiumBrowser = false
         upperCaseFirstChar = false
         tempOffSpelling = false
         allowZFWJ = false
@@ -374,7 +372,7 @@ final class AppState: ObservableObject {
         vLanguage = 1; vInputType = 0; vCodeTable = 0
         vSwitchKeyStatus = Int32(MKEY_DEFAULT_SWITCH_STATUS)
         vCheckSpelling = 1; vUseModernOrthography = 0; vFreeMark = 0; vQuickTelex = 0
-        vRestoreIfWrongSpelling = 0; vFixRecommendBrowser = 1; vFixChromiumBrowser = 0
+        vRestoreIfWrongSpelling = 0; vFixRecommendBrowser = 1
         vUpperCaseFirstChar = 0; vTempOffSpelling = 0; vAllowConsonantZFWJ = 0
         vQuickStartConsonant = 0; vQuickEndConsonant = 0; vTempOffOpenKey = 0
         vOtherLanguage = 1; vFixSpotlight = 1; vUseAXReplacement = 1; vUseMacro = 1; vUseMacroInEnglishMode = 0; vAutoCapsMacro = 0

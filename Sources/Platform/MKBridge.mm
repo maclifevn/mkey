@@ -39,7 +39,6 @@ int vQuickEndConsonant = 0;
 int vRememberCode = 1;
 int vOtherLanguage = 1;
 int vTempOffOpenKey = 0;
-int vFixChromiumBrowser = 0;
 int vPerformLayoutCompat = 0;
 int vFixSpotlight = 1;
 int vUseAXReplacement = 1;

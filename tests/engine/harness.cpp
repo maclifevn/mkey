@@ -198,7 +198,7 @@ public:
                 const auto action = state->code;
                 const Byte originalBackspaceCount = state->backspaceCount;
                 bool insertedEmptyCharacter = false;
-                // Normal (non-AX, non-Chromium-special) hook path. Keep the
+                // Normal (non-AX) hook path. Keep the
                 // Byte mutation too: at MAX_BUFF this is not a net-zero trick.
                 if (vFixRecommendBrowser && state->extCode != 4) {
                     insert(U'\u202f');

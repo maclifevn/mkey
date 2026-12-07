@@ -58,8 +58,8 @@ The simulated text field follows `MKEngineHook.mm`'s Unicode delivery contract:
 This is an engine test, not an event-tap/UI test. It does not model asynchronous
 apps, inline selection, Accessibility replacement, injected event timing,
 non-US layouts, simultaneous Shift+Caps Lock, other encodings, or emoji. Its
-ordinary event path assumes a non-nice-space app, no autocomplete selection,
-and Chromium's special fix off. Browser selection and the U+200C alternative
+ordinary event path assumes a non-nice-space app and no autocomplete selection.
+Browser selection and the U+200C alternative
 still need manual testing. Untagged packets retain the MAX_BUFF boundary,
 including the old guard when a count of 31 becomes 32. Macro
 chunk boundaries likewise need manual testing. English mode ignores mouse

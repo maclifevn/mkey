@@ -83,7 +83,6 @@ extern "C" {
     NSString* _frontMostApp = @"UnknownApp";
     bool _frontMostIsNiceSpace = false;
     bool _frontMostIsUnicodeCompound = false;
-    bool _frontMostNeedsChromiumFix = false;
     bool _frontMostSkipsAutocompleteFix = false;
     bool _frontMostIsExcluded = false;   //user marked this app "don't touch"
 
@@ -451,7 +450,6 @@ extern "C" {
         LOAD_DATA(vOtherLanguage, vOtherLanguage);
         LOAD_DATA(vTempOffOpenKey, vTempOffOpenKey);
 
-        LOAD_DATA(vFixChromiumBrowser, vFixChromiumBrowser);
         LOAD_DATA(vPerformLayoutCompat, vPerformLayoutCompat);
         LOAD_DATA(vFixSpotlight, vFixSpotlight);
         LOAD_DATA(vUseAXReplacement, vUseAXReplacement);
@@ -540,7 +538,6 @@ extern "C" {
     void updateFrontMostAppFlags() {
         _frontMostIsNiceSpace = [_niceSpaceApp containsObject:_frontMostApp];
         _frontMostIsUnicodeCompound = containUnicodeCompoundApp(_frontMostApp);
-        _frontMostNeedsChromiumFix = [_unicodeCompoundApp containsObject:_frontMostApp];
         _frontMostSkipsAutocompleteFix = false;
         for (NSString* prefix in _autocompleteFixSkipApp) {
             if ([_frontMostApp hasPrefix:prefix]) {
@@ -752,30 +749,6 @@ extern "C" {
             }
             _syncKey.pop_back();
         }
-    }
-
-    void SendShiftAndLeftArrow() {
-        CGEventRef eventVkeyDown = CGEventCreateKeyboardEvent (myEventSource, KEY_LEFT, true);
-        CGEventRef eventVkeyUp = CGEventCreateKeyboardEvent (myEventSource, KEY_LEFT, false);
-        _privateFlag = CGEventGetFlags(eventVkeyDown);
-        _privateFlag |= kCGEventFlagMaskShift;
-        CGEventSetFlags(eventVkeyDown, _privateFlag);
-        CGEventSetFlags(eventVkeyUp, _privateFlag);
-
-        CGEventTapPostEvent(_proxy, eventVkeyDown);
-        CGEventTapPostEvent(_proxy, eventVkeyUp);
-
-        if (IS_DOUBLE_CODE(vCodeTable)) { //VNI or Unicode Compound
-            if (_syncKey.back() > 1) {
-                if (!(vCodeTable == 3 && _frontMostIsUnicodeCompound)) {
-                    CGEventTapPostEvent(_proxy, eventVkeyDown);
-                    CGEventTapPostEvent(_proxy, eventVkeyUp);
-                }
-            }
-            _syncKey.pop_back();
-        }
-        CFRelease(eventVkeyDown);
-        CFRelease(eventVkeyUp);
     }
 
     void SendNewCharString(const bool& dataFromMacro=false, const Uint16& offset=0) {
@@ -1198,18 +1171,9 @@ extern "C" {
 
                 //fix autocomplete
                 if (vFixRecommendBrowser && !_frontMostSkipsAutocompleteFix && pData->extCode != 4) {
-                    if (vFixChromiumBrowser && _frontMostNeedsChromiumFix) {
-                        if (pData->backspaceCount > 0) {
-                            SendShiftAndLeftArrow();
-                            if (pData->backspaceCount == 1)
-                                pData->backspaceCount--;
-                        }
-                    } else {
-                        SendEmptyCharacter();
-                        pData->backspaceCount++;
-                        insertedEmptyCharacter = true;
-
-                    }
+                    SendEmptyCharacter();
+                    pData->backspaceCount++;
+                    insertedEmptyCharacter = true;
                 }
 
                 //send backspace
