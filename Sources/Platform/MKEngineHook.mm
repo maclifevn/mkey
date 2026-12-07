@@ -45,9 +45,14 @@ extern "C" {
                                          @"com.seriflabs."]; //Affinity Designer/Photo/Publisher
 
     //app which error with unicode Compound
+    //MChat (com.maclife.mchat) is a WKWebView browser wrapping Messenger/Zalo/
+    //WhatsApp; like Safari and Chromium it drops characters when fed combining
+    //marks, so it must receive precomposed characters. Prefix-matched to cover
+    //its helper targets (.testhost, .fieldcheck).
     NSArray* _unicodeCompoundApp = @[@"com.apple.",
                                      @"com.google.Chrome", @"com.brave.Browser",
-                                     @"com.microsoft.edgemac.Dev", @"com.microsoft.edgemac.Beta", @"com.microsoft.Edge.Dev", @"com.microsoft.Edge"];
+                                     @"com.microsoft.edgemac.Dev", @"com.microsoft.edgemac.Beta", @"com.microsoft.Edge.Dev", @"com.microsoft.Edge",
+                                     @"com.maclife.mchat"];
 
     //overlay search fields that process input asynchronously: synthesized
     //backspaces race with the live inline completion (the first backspace
