@@ -146,7 +146,7 @@ struct MacroPage: View {
 
     private func addOrEdit() {
         guard !newText.isEmpty, !newContent.isEmpty else {
-            errorMessage = "Bạn hãy nhập cả từ tắt và nội dung thay thế!"
+            errorMessage = String(localized: "Bạn hãy nhập cả từ tắt và nội dung thay thế!")
             return
         }
         MKBridge.addMacro(newText, content: newContent)
@@ -160,11 +160,11 @@ struct MacroPage: View {
 
     private func deleteSelected() {
         guard !newText.isEmpty else {
-            errorMessage = "Bạn hãy chọn từ cần xoá trong danh sách!"
+            errorMessage = String(localized: "Bạn hãy chọn từ cần xoá trong danh sách!")
             return
         }
         guard MKBridge.deleteMacro(newText) else {
-            errorMessage = "Không tìm thấy từ tắt \"\(newText)\" trong danh sách."
+            errorMessage = String(localized: "Không tìm thấy từ tắt \"\(newText)\" trong danh sách.")
             return
         }
         newText = ""
@@ -176,16 +176,16 @@ struct MacroPage: View {
 
     private func importFromFile() {
         let panel = NSOpenPanel()
-        panel.message = "Chọn file dữ liệu gõ tắt"
+        panel.message = String(localized: "Chọn file dữ liệu gõ tắt")
         panel.allowedContentTypes = [.plainText]
         panel.allowsMultipleSelection = false
         guard panel.runModal() == .OK, let url = panel.url else { return }
 
         let alert = NSAlert()
-        alert.messageText = "Dữ liệu gõ tắt"
-        alert.informativeText = "Bạn có muốn giữ lại các dữ liệu hiện tại không?"
-        alert.addButton(withTitle: "Có")
-        alert.addButton(withTitle: "Không")
+        alert.messageText = String(localized: "Dữ liệu gõ tắt")
+        alert.informativeText = String(localized: "Bạn có muốn giữ lại các dữ liệu hiện tại không?")
+        alert.addButton(withTitle: String(localized: "Có"))
+        alert.addButton(withTitle: String(localized: "Không"))
         let keep = alert.runModal() == .alertFirstButtonReturn
         MKBridge.importMacros(fromFile: url.path, append: keep)
         reload()
@@ -194,7 +194,7 @@ struct MacroPage: View {
 
     private func exportToFile() {
         let panel = NSSavePanel()
-        panel.message = "Chọn nơi lưu dữ liệu gõ tắt"
+        panel.message = String(localized: "Chọn nơi lưu dữ liệu gõ tắt")
         panel.allowedContentTypes = [.plainText]
         panel.nameFieldStringValue = "mkeyMacro"
         guard panel.runModal() == .OK, let url = panel.url else { return }
@@ -206,7 +206,7 @@ struct MacroPage: View {
 final class MacroCloudSync: ObservableObject {
     static let shared = MacroCloudSync()
 
-    @Published private(set) var statusText = "Sẵn sàng đồng bộ qua iCloud Drive."
+    @Published private(set) var statusText = String(localized: "Sẵn sàng đồng bộ qua iCloud Drive.")
     @Published private(set) var isAvailable = true
     @Published private(set) var lastSyncDate: Date?
 
@@ -240,7 +240,7 @@ final class MacroCloudSync: ObservableObject {
 
     private func startDownload() {
         try? FileManager.default.startDownloadingUbiquitousItem(at: syncFileURL)
-        statusText = "Đang tải dữ liệu gõ tắt từ iCloud Drive…"
+        statusText = String(localized: "Đang tải dữ liệu gõ tắt từ iCloud Drive…")
     }
 
     private var iCloudDriveRootURL: URL {
@@ -274,14 +274,14 @@ final class MacroCloudSync: ObservableObject {
         if enabled {
             syncNow()
         } else {
-            statusText = "Đồng bộ iCloud Drive đang tắt."
+            statusText = String(localized: "Đồng bộ iCloud Drive đang tắt.")
             isAvailable = true
         }
     }
 
     func syncNow() {
         guard isEnabled else {
-            statusText = "Đồng bộ iCloud Drive đang tắt."
+            statusText = String(localized: "Đồng bộ iCloud Drive đang tắt.")
             return
         }
         guard ensureSyncFolderExists() else { return }
@@ -310,7 +310,7 @@ final class MacroCloudSync: ObservableObject {
     /// Coordinated read so we never import a half-synced file.
     private func importFromCloud(force: Bool) {
         guard let signature = fileSignature(at: syncFileURL) else {
-            statusText = "Chưa có dữ liệu gõ tắt trên iCloud Drive."
+            statusText = String(localized: "Chưa có dữ liệu gõ tắt trên iCloud Drive.")
             return
         }
         guard force || signature != lastSignature else { return }
@@ -323,13 +323,13 @@ final class MacroCloudSync: ObservableObject {
         }
         guard didImport, coordError == nil else {
             NSLog("mkey: iCloud read coordination failed: \(String(describing: coordError))")
-            statusText = "Không đọc được dữ liệu từ iCloud Drive."
+            statusText = String(localized: "Không đọc được dữ liệu từ iCloud Drive.")
             return
         }
         lastSignature = fileSignature(at: syncFileURL) ?? signature
         lastSyncDate = Date()
         isAvailable = true
-        statusText = "Đã cập nhật từ iCloud Drive."
+        statusText = String(localized: "Đã cập nhật từ iCloud Drive.")
         NotificationCenter.default.post(name: .mkMacroCloudSyncDidImport, object: nil)
     }
 
@@ -345,20 +345,20 @@ final class MacroCloudSync: ObservableObject {
         }
         guard didWrite, coordError == nil else {
             NSLog("mkey: iCloud write coordination failed: \(String(describing: coordError))")
-            statusText = "Không lưu được dữ liệu lên iCloud Drive."
+            statusText = String(localized: "Không lưu được dữ liệu lên iCloud Drive.")
             return
         }
         lastSignature = fileSignature(at: syncFileURL)
         lastSyncDate = Date()
         isAvailable = true
-        statusText = "Đã lưu danh sách gõ tắt lên iCloud Drive."
+        statusText = String(localized: "Đã lưu danh sách gõ tắt lên iCloud Drive.")
     }
 
     private func ensureSyncFolderExists() -> Bool {
         let manager = FileManager.default
         guard manager.fileExists(atPath: iCloudDriveRootURL.path) else {
             isAvailable = false
-            statusText = "Không tìm thấy iCloud Drive trên máy này."
+            statusText = String(localized: "Không tìm thấy iCloud Drive trên máy này.")
             return false
         }
 
@@ -368,7 +368,7 @@ final class MacroCloudSync: ObservableObject {
             return true
         } catch {
             isAvailable = false
-            statusText = "Không thể tạo thư mục đồng bộ trong iCloud Drive."
+            statusText = String(localized: "Không thể tạo thư mục đồng bộ trong iCloud Drive.")
             NSLog("mkey: cannot create macro sync folder: \(error)")
             return false
         }

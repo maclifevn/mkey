@@ -19,6 +19,8 @@ hoàn toàn mới bằng SwiftUI, tối ưu cho macOS 26 (Tahoe trở lên, yêu
   "chết lặng"; mkey tự bật lại.
 - **Luồng xin quyền Trợ năng mới**: banner trong cửa sổ cài đặt + tự phát hiện
   khi được cấp quyền (không cần khởi động lại app).
+- **Giao diện tiếng Việt, tuỳ chọn tiếng Anh**: luôn mặc định tiếng Việt dù macOS
+  dùng ngôn ngữ nào; chọn English trong Bảng điều khiển → Hệ thống → Ngôn ngữ giao diện.
 - Engine C++ gốc được giữ **nguyên vẹn 100%** — mọi tính năng gõ (Telex/VNI,
   5 bảng mã, gõ tắt, chuyển mã, smart switch…) hoạt động như OpenKey.
 
@@ -35,7 +37,8 @@ mkey/
     │   ├── MKBridge.h/.mm   # facade: tap lifecycle, macro, chuyển mã
     │   └── MKEngineHook.mm  # CGEventTap callback + key synthesis
     ├── App/                 # SwiftUI: MenuBarExtra, Settings, AppState
-    └── Support/             # Info.plist, entitlements, bridging header, assets
+    └── Support/             # Info.plist, entitlements, bridging header, assets,
+                             # Localizable.xcstrings (bản dịch tiếng Anh)
 ```
 
 ## Build

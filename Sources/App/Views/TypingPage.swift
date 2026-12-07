@@ -75,8 +75,6 @@ struct TypingPage: View {
                 Text("Tự bỏ qua trong Adobe/Affinity để không hiện ký tự lỗi (ô vuông ✕).")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                Toggle("Sửa lỗi nhân Chromium (thử nghiệm)", isOn: $state.fixChromiumBrowser)
-                    .disabled(!state.fixRecommendBrowser)
                 Toggle("Tạm tắt mkey bằng phím ⌘", isOn: $state.tempOffByCommand)
                 Toggle("Tắt Tiếng Việt khi dùng bàn phím ngôn ngữ khác", isOn: $state.otherLanguage)
             }
@@ -170,7 +168,7 @@ struct TypingPage: View {
 
     private func addAppFromFinder() {
         let panel = NSOpenPanel()
-        panel.message = "Chọn ứng dụng để bật hỗ trợ Trợ năng (Accessibility)"
+        panel.message = String(localized: "Chọn ứng dụng để bật hỗ trợ Trợ năng (Accessibility)")
         panel.allowedContentTypes = [.application, .bundle]
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false

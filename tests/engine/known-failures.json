@@ -1,0 +1,22 @@
+{
+  "english-test": {
+    "actual": "tét ",
+    "reason": "Ý định English trùng chuỗi Telex hợp lệ cho tét; chưa đổi quy tắc phân giải Việt/Anh."
+  },
+  "english-office": {
+    "actual": "ofice ",
+    "reason": "Cùng lỗi mất phím lặp #141. Raw replay đổi cả escape tesst/ass khi restore on; người dùng đã chọn giữ escape Telex hiện tại, actual cũ giữ nguyên."
+  },
+  "english-password": {
+    "actual": "pasword ",
+    "reason": "Cùng lỗi mất phím lặp #141. Raw replay đổi cả escape tesst/ass khi restore on; người dùng đã chọn giữ escape Telex hiện tại, actual cũ giữ nguyên."
+  },
+  "english-coffee": {
+    "actual": "cofee ",
+    "reason": "Cùng lỗi mất phím lặp #141. Raw replay đổi cả escape tesst/ass khi restore on; người dùng đã chọn giữ escape Telex hiện tại, actual cũ giữ nguyên."
+  },
+  "english-messenger": {
+    "actual": "Mesenger ",
+    "reason": "Cùng lỗi mất phím lặp #141. Raw replay đổi cả escape tesst/ass khi restore on; người dùng đã chọn giữ escape Telex hiện tại, actual cũ giữ nguyên."
+  }
+}

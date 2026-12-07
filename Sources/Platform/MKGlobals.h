@@ -42,7 +42,6 @@ extern int vQuickEndConsonant;
 extern int vRememberCode;
 extern int vOtherLanguage;
 extern int vTempOffOpenKey;
-extern int vFixChromiumBrowser;
 extern int vPerformLayoutCompat;
 // mkey addition: pace synthesized events & skip the empty-char hack in
 // Spotlight-like overlay search fields (they process input asynchronously,

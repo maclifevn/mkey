@@ -18,12 +18,12 @@ enum SettingsPage: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .typing: return "Bộ gõ"
-        case .macro: return "Gõ tắt"
-        case .convert: return "Chuyển mã"
-        case .clipboard: return "Clipboard"
-        case .system: return "Hệ thống"
-        case .about: return "Giới thiệu"
+        case .typing: return String(localized: "Bộ gõ")
+        case .macro: return String(localized: "Gõ tắt")
+        case .convert: return String(localized: "Chuyển mã")
+        case .clipboard: return String(localized: "Clipboard")
+        case .system: return String(localized: "Hệ thống")
+        case .about: return String(localized: "Giới thiệu")
         }
     }
 
@@ -44,13 +44,16 @@ final class AppState: ObservableObject {
     static let shared = AppState()
 
     static let inputTypeNames = ["Telex", "VNI", "Simple Telex 1", "Simple Telex 2"]
-    static let codeTableNames = ["Unicode dựng sẵn", "TCVN3 (ABC)", "VNI Windows", "Unicode tổ hợp", "Vietnamese Locale CP 1258"]
+    static let codeTableNames = [String(localized: "Unicode dựng sẵn"), "TCVN3 (ABC)", "VNI Windows",
+                                 String(localized: "Unicode tổ hợp"), "Vietnamese Locale CP 1258"]
 
     private let defaults = UserDefaults.standard
     private var suppressCallbacks = false
 
     @Published var selectedPage: SettingsPage = .typing
     @Published var accessibilityGranted = true
+    @Published var inputMonitoringStatus: InputMonitoringStatus = .recovering
+    @Published var secureInputOwner: SecureInputOwner?
 
     // MARK: Core state
 
@@ -93,7 +96,6 @@ final class AppState: ObservableObject {
     @Published var quickTelex: Bool { didSet { set("QuickTelex", &vQuickTelex, quickTelex) } }
     @Published var restoreIfWrongSpelling: Bool { didSet { set("RestoreIfInvalidWord", &vRestoreIfWrongSpelling, restoreIfWrongSpelling) } }
     @Published var fixRecommendBrowser: Bool { didSet { set("FixRecommendBrowser", &vFixRecommendBrowser, fixRecommendBrowser) } }
-    @Published var fixChromiumBrowser: Bool { didSet { set("vFixChromiumBrowser", &vFixChromiumBrowser, fixChromiumBrowser) } }
     @Published var upperCaseFirstChar: Bool { didSet { set("UpperCaseFirstChar", &vUpperCaseFirstChar, upperCaseFirstChar) } }
     @Published var tempOffSpelling: Bool { didSet { set("vTempOffSpelling", &vTempOffSpelling, tempOffSpelling) } }
     @Published var allowZFWJ: Bool { didSet { set("vAllowConsonantZFWJ", &vAllowConsonantZFWJ, allowZFWJ) } }
@@ -209,7 +211,7 @@ final class AppState: ObservableObject {
         quickTelex = defaults.integer(forKey: "QuickTelex") != 0
         restoreIfWrongSpelling = defaults.integer(forKey: "RestoreIfInvalidWord") != 0
         fixRecommendBrowser = defaults.integer(forKey: "FixRecommendBrowser") != 0
-        fixChromiumBrowser = defaults.integer(forKey: "vFixChromiumBrowser") != 0
+        defaults.removeObject(forKey: "vFixChromiumBrowser") // option removed: it made Chrome typing worse
         upperCaseFirstChar = defaults.integer(forKey: "UpperCaseFirstChar") != 0
         tempOffSpelling = defaults.integer(forKey: "vTempOffSpelling") != 0
         allowZFWJ = defaults.integer(forKey: "vAllowConsonantZFWJ") != 0
@@ -272,9 +274,16 @@ final class AppState: ObservableObject {
         MacroCloudSync.shared.start()
     }
 
-    /// Defaults for a fresh install — mirrors OpenKey's loadDefaultConfig.
+    /// Register defaults and apply one-time compatibility migrations.
     static func registerDefaultSettings() {
-        UserDefaults.standard.register(defaults: [
+        let defaults = UserDefaults.standard
+        // Enable compatible key delivery once for all users upgrading to 1.6.3.
+        // Keep the marker across resets so later opt-outs survive future launches.
+        if !defaults.bool(forKey: "mkSendKeyStepByStepDefaultMigrated") {
+            defaults.set(1, forKey: "SendKeyStepByStep")
+            defaults.set(true, forKey: "mkSendKeyStepByStepDefaultMigrated")
+        }
+        defaults.register(defaults: [
             "InputMethod": 1,
             "InputType": 0,
             "CodeTable": 0,
@@ -284,6 +293,8 @@ final class AppState: ObservableObject {
             "UseMacro": 1,
             "UseSmartSwitchKey": 1,
             "vRememberCode": 1,
+            // Registration supplies a fallback without overriding a saved opt-out.
+            "SendKeyStepByStep": 1,
             "vOtherLanguage": 1,
             "GrayIcon": 1,
             "SwitchKeyStatus": Int(MKEY_DEFAULT_SWITCH_STATUS),
@@ -316,7 +327,7 @@ final class AppState: ObservableObject {
     func resetToDefaults() {
         let keys = ["InputMethod", "InputType", "CodeTable", "Spelling", "ModernOrthography",
                     "FreeMark", "QuickTelex", "RestoreIfInvalidWord", "FixRecommendBrowser",
-                    "vFixChromiumBrowser", "UpperCaseFirstChar", "vTempOffSpelling",
+                    "UpperCaseFirstChar", "vTempOffSpelling",
                     "vAllowConsonantZFWJ", "vQuickStartConsonant", "vQuickEndConsonant",
                     "vTempOffOpenKey", "vOtherLanguage", "vFixSpotlight", "vUseAXReplacement", "axIncludeApps", "axExcludeApps", "UseMacro", "UseMacroInEnglishMode",
                     "vAutoCapsMacro", "UseSmartSwitchKey", "vRememberCode", "SendKeyStepByStep",
@@ -335,7 +346,6 @@ final class AppState: ObservableObject {
         quickTelex = false
         restoreIfWrongSpelling = false
         fixRecommendBrowser = true
-        fixChromiumBrowser = false
         upperCaseFirstChar = false
         tempOffSpelling = false
         allowZFWJ = false
@@ -352,7 +362,7 @@ final class AppState: ObservableObject {
         autoCapsMacro = false
         useSmartSwitchKey = true
         rememberCode = true
-        sendKeyStepByStep = false
+        sendKeyStepByStep = true
         performLayoutCompat = false
         grayIcon = true
         showIconOnDock = false
@@ -363,11 +373,11 @@ final class AppState: ObservableObject {
         vLanguage = 1; vInputType = 0; vCodeTable = 0
         vSwitchKeyStatus = Int32(MKEY_DEFAULT_SWITCH_STATUS)
         vCheckSpelling = 1; vUseModernOrthography = 0; vFreeMark = 0; vQuickTelex = 0
-        vRestoreIfWrongSpelling = 0; vFixRecommendBrowser = 1; vFixChromiumBrowser = 0
+        vRestoreIfWrongSpelling = 0; vFixRecommendBrowser = 1
         vUpperCaseFirstChar = 0; vTempOffSpelling = 0; vAllowConsonantZFWJ = 0
         vQuickStartConsonant = 0; vQuickEndConsonant = 0; vTempOffOpenKey = 0
         vOtherLanguage = 1; vFixSpotlight = 1; vUseAXReplacement = 1; vUseMacro = 1; vUseMacroInEnglishMode = 0; vAutoCapsMacro = 0
-        vUseSmartSwitchKey = 1; vRememberCode = 1; vSendKeyStepByStep = 0; vPerformLayoutCompat = 0
+        vUseSmartSwitchKey = 1; vRememberCode = 1; vSendKeyStepByStep = 1; vPerformLayoutCompat = 0
         MKBridge.spellCheckingChanged()
         NSApp.setActivationPolicy(.accessory)
     }

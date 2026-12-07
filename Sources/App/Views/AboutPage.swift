@@ -95,7 +95,7 @@ struct AboutPage: View {
 }
 
 private struct InfoPill: View {
-    let text: String
+    let text: LocalizedStringKey
 
     var body: some View {
         Text(text)
@@ -109,8 +109,8 @@ private struct InfoPill: View {
 
 private struct InfoRow: View {
     let icon: String
-    let title: String
-    let caption: String
+    let title: LocalizedStringKey
+    let caption: LocalizedStringKey
 
     var body: some View {
         HStack(spacing: 12) {

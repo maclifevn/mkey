@@ -45,9 +45,14 @@ extern "C" {
                                          @"com.seriflabs."]; //Affinity Designer/Photo/Publisher
 
     //app which error with unicode Compound
+    //MChat (com.maclife.mchat) is a WKWebView browser wrapping Messenger/Zalo/
+    //WhatsApp; like Safari and Chromium it drops characters when fed combining
+    //marks, so it must receive precomposed characters. Prefix-matched to cover
+    //its helper targets (.testhost, .fieldcheck).
     NSArray* _unicodeCompoundApp = @[@"com.apple.",
                                      @"com.google.Chrome", @"com.brave.Browser",
-                                     @"com.microsoft.edgemac.Dev", @"com.microsoft.edgemac.Beta", @"com.microsoft.Edge.Dev", @"com.microsoft.Edge"];
+                                     @"com.microsoft.edgemac.Dev", @"com.microsoft.edgemac.Beta", @"com.microsoft.Edge.Dev", @"com.microsoft.Edge",
+                                     @"com.maclife.mchat"];
 
     //overlay search fields that process input asynchronously: synthesized
     //backspaces race with the live inline completion (the first backspace
@@ -78,7 +83,6 @@ extern "C" {
     NSString* _frontMostApp = @"UnknownApp";
     bool _frontMostIsNiceSpace = false;
     bool _frontMostIsUnicodeCompound = false;
-    bool _frontMostNeedsChromiumFix = false;
     bool _frontMostSkipsAutocompleteFix = false;
     bool _frontMostIsExcluded = false;   //user marked this app "don't touch"
 
@@ -446,7 +450,6 @@ extern "C" {
         LOAD_DATA(vOtherLanguage, vOtherLanguage);
         LOAD_DATA(vTempOffOpenKey, vTempOffOpenKey);
 
-        LOAD_DATA(vFixChromiumBrowser, vFixChromiumBrowser);
         LOAD_DATA(vPerformLayoutCompat, vPerformLayoutCompat);
         LOAD_DATA(vFixSpotlight, vFixSpotlight);
         LOAD_DATA(vUseAXReplacement, vUseAXReplacement);
@@ -514,6 +517,15 @@ extern "C" {
         }
     }
 
+    void MKResetAfterInputInterruption() {
+        RequestNewSession();
+        _lastFlag = 0;
+        _flag = 0;
+        _hasJustUsedHotKey = false;
+        _lastKeystrokeTime = 0;
+        MKUpdateInputSourceCache();
+    }
+
     BOOL containUnicodeCompoundApp(NSString* topApp) {
         if (topApp == nil) return false;
         for (_j = 0; _j < [_unicodeCompoundApp count]; _j++) {
@@ -526,7 +538,6 @@ extern "C" {
     void updateFrontMostAppFlags() {
         _frontMostIsNiceSpace = [_niceSpaceApp containsObject:_frontMostApp];
         _frontMostIsUnicodeCompound = containUnicodeCompoundApp(_frontMostApp);
-        _frontMostNeedsChromiumFix = [_unicodeCompoundApp containsObject:_frontMostApp];
         _frontMostSkipsAutocompleteFix = false;
         for (NSString* prefix in _autocompleteFixSkipApp) {
             if ([_frontMostApp hasPrefix:prefix]) {
@@ -738,30 +749,6 @@ extern "C" {
             }
             _syncKey.pop_back();
         }
-    }
-
-    void SendShiftAndLeftArrow() {
-        CGEventRef eventVkeyDown = CGEventCreateKeyboardEvent (myEventSource, KEY_LEFT, true);
-        CGEventRef eventVkeyUp = CGEventCreateKeyboardEvent (myEventSource, KEY_LEFT, false);
-        _privateFlag = CGEventGetFlags(eventVkeyDown);
-        _privateFlag |= kCGEventFlagMaskShift;
-        CGEventSetFlags(eventVkeyDown, _privateFlag);
-        CGEventSetFlags(eventVkeyUp, _privateFlag);
-
-        CGEventTapPostEvent(_proxy, eventVkeyDown);
-        CGEventTapPostEvent(_proxy, eventVkeyUp);
-
-        if (IS_DOUBLE_CODE(vCodeTable)) { //VNI or Unicode Compound
-            if (_syncKey.back() > 1) {
-                if (!(vCodeTable == 3 && _frontMostIsUnicodeCompound)) {
-                    CGEventTapPostEvent(_proxy, eventVkeyDown);
-                    CGEventTapPostEvent(_proxy, eventVkeyUp);
-                }
-            }
-            _syncKey.pop_back();
-        }
-        CFRelease(eventVkeyDown);
-        CFRelease(eventVkeyUp);
     }
 
     void SendNewCharString(const bool& dataFromMacro=false, const Uint16& offset=0) {
@@ -1179,23 +1166,18 @@ extern "C" {
                     return NULL;
                 }
 
+                const Byte originalBackspaceCount = pData->backspaceCount;
+                bool insertedEmptyCharacter = false;
+
                 //fix autocomplete
                 if (vFixRecommendBrowser && !_frontMostSkipsAutocompleteFix && pData->extCode != 4) {
-                    if (vFixChromiumBrowser && _frontMostNeedsChromiumFix) {
-                        if (pData->backspaceCount > 0) {
-                            SendShiftAndLeftArrow();
-                            if (pData->backspaceCount == 1)
-                                pData->backspaceCount--;
-                        }
-                    } else {
-                        SendEmptyCharacter();
-                        pData->backspaceCount++;
-
-                    }
+                    SendEmptyCharacter();
+                    pData->backspaceCount++;
+                    insertedEmptyCharacter = true;
                 }
 
                 //send backspace
-                if (pData->backspaceCount > 0 && pData->backspaceCount < MAX_BUFF) {
+                if (vCanSendBackspace(*pData, originalBackspaceCount, insertedEmptyCharacter, vCodeTable)) {
                     for (_i = 0; _i < pData->backspaceCount; _i++) {
                         SendBackspace();
                     }

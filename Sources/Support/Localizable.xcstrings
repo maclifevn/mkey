@@ -1,0 +1,2734 @@
+{
+  "sourceLanguage" : "vi",
+  "strings" : {
+    "" : {
+      "shouldTranslate" : false
+    },
+    "%@, %@ và %lld tệp tin khác" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@ + %lld more"
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "shouldTranslate" : false
+    },
+    "%lld giây trước" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sec ago"
+          }
+        }
+      }
+    },
+    "%lld giờ trước" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hour ago"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hours ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld mục" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld items"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld ngày trước" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day ago"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld phút trước" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min ago"
+          }
+        }
+      }
+    },
+    "%lld tuần trước" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld week ago"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weeks ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "..." : {
+      "shouldTranslate" : false
+    },
+    "10" : {
+      "shouldTranslate" : false
+    },
+    "100" : {
+      "shouldTranslate" : false
+    },
+    "Biểu tượng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icon"
+          }
+        }
+      }
+    },
+    "Biểu tượng đơn sắc trên thanh menu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monochrome menu bar icon"
+          }
+        }
+      }
+    },
+    "Build %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build %@"
+          }
+        }
+      }
+    },
+    "Bạn có chắc chắn muốn thiết lập lại cấu hình mặc định?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Are you sure you want to restore the default settings?"
+          }
+        }
+      }
+    },
+    "Bạn có muốn giữ lại các dữ liệu hiện tại không?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do you want to keep your current macros?"
+          }
+        }
+      }
+    },
+    "Bạn hãy chọn từ cần xoá trong danh sách!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please select the abbreviation to delete from the list."
+          }
+        }
+      }
+    },
+    "Bạn hãy nhập cả từ tắt và nội dung thay thế!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please enter both an abbreviation and its replacement."
+          }
+        }
+      }
+    },
+    "Bạn đang dùng bản mới nhất (%@)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're up to date (%@)."
+          }
+        }
+      }
+    },
+    "Bảng mã" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Character Set"
+          }
+        }
+      }
+    },
+    "Bảng điều khiển…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings…"
+          }
+        }
+      }
+    },
+    "Bấm “%@” để nhả Secure Input. Trình duyệt sẽ tự mở lại tiện ích khi bạn dùng, có thể hỏi lại mã xác minh." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click “%@” to release Secure Input. Your browser restarts the extension the next time you use it and may ask for the verification code again."
+          }
+        }
+      }
+    },
+    "Bật Tiếng Việt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type Vietnamese"
+          }
+        }
+      }
+    },
+    "Bật Trợ năng cho Spotlight, Raycast, Alfred" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Accessibility for Spotlight, Raycast, Alfred"
+          }
+        }
+      }
+    },
+    "Bật gõ tắt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable macros"
+          }
+        }
+      }
+    },
+    "Bật lịch sử Clipboard" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable clipboard history"
+          }
+        }
+      }
+    },
+    "Bật quyền Trợ năng cho MKey trong Cài đặt hệ thống để tiếp tục gõ tiếng Việt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Accessibility for MKey in System Settings to keep typing Vietnamese."
+          }
+        }
+      }
+    },
+    "Bật tự động ẩn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on auto-hide"
+          }
+        }
+      }
+    },
+    "Bỏ dấu tự do" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free tone mark placement"
+          }
+        }
+      }
+    },
+    "Bỏ ghim" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unpin"
+          }
+        }
+      }
+    },
+    "Bỏ ghim trên cùng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop keeping on top"
+          }
+        }
+      }
+    },
+    "Bỏ định dạng Rich Text & Markdown" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Rich Text & Markdown formatting"
+          }
+        }
+      }
+    },
+    "Bộ gõ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typing"
+          }
+        }
+      }
+    },
+    "Bộ gõ Tiếng Việt hiện đại cho macOS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A modern Vietnamese input method for macOS"
+          }
+        }
+      }
+    },
+    "Bộ gõ Tiếng Việt hiện đại, an toàn và siêu nhẹ cho macOS." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A modern, safe and ultra-light Vietnamese input method for macOS."
+          }
+        }
+      }
+    },
+    "Bộ gõ đã sẵn sàng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MKey is ready"
+          }
+        }
+      }
+    },
+    "Cho phép phụ âm Z, F, W, J đầu từ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Z, F, W, J as initial consonants"
+          }
+        }
+      }
+    },
+    "Chuyển MKey vào Applications" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move MKey to Applications"
+          }
+        }
+      }
+    },
+    "Chuyển chế độ thông minh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smart switching"
+          }
+        }
+      }
+    },
+    "Chuyển mã" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convert"
+          }
+        }
+      }
+    },
+    "Chuyển mã clipboard" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convert Clipboard"
+          }
+        }
+      }
+    },
+    "Chuyển mã nhanh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick Convert"
+          }
+        }
+      }
+    },
+    "Chuyển mã nhanh, gõ tắt, lịch sử clipboard và đồng bộ iCloud Drive." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick convert, macros, clipboard history and iCloud Drive sync."
+          }
+        }
+      }
+    },
+    "Chuyển mã thành công!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversion complete!"
+          }
+        }
+      }
+    },
+    "Chuyển mã thành công! Kết quả đã được lưu trong clipboard." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Converted! The result is on the clipboard."
+          }
+        }
+      }
+    },
+    "Chuyển đổi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change case"
+          }
+        }
+      }
+    },
+    "Chào mừng đến với MKey" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to MKey"
+          }
+        }
+      }
+    },
+    "Chính tả" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spelling"
+          }
+        }
+      }
+    },
+    "Chưa có dữ liệu gõ tắt trên iCloud Drive." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No macro data in iCloud Drive yet."
+          }
+        }
+      }
+    },
+    "Chưa có gì trong Clipboard" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clipboard history is empty"
+          }
+        }
+      }
+    },
+    "Chưa có ứng dụng nào, kéo thả ứng dụng vào đây hoặc nhấn nút + để thêm." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No apps yet. Drag apps here or click + to add one."
+          }
+        }
+      }
+    },
+    "Chưa có ứng dụng nào. Kéo thả ứng dụng vào đây, nhấn +, hoặc dùng menu “Tắt mkey cho…” trên thanh menu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No apps yet. Drag apps here, click +, or choose “Disable MKey for…” from the menu bar."
+          }
+        }
+      }
+    },
+    "Chưa gửi được yêu cầu thoát. Hãy lưu công việc và dùng mục Thoát trong menu của ứng dụng đó." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The quit request couldn't be sent. Save your work and choose Quit from that app's menu."
+          }
+        }
+      }
+    },
+    "Chưa khởi động lại Mật khẩu iCloud" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't restart iCloud Passwords"
+          }
+        }
+      }
+    },
+    "Chưa thể thoát ứng dụng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't quit the app"
+          }
+        }
+      }
+    },
+    "Chưa đặt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not set"
+          }
+        }
+      }
+    },
+    "Chế độ gõ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Input mode"
+          }
+        }
+      }
+    },
+    "Chọn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select"
+          }
+        }
+      }
+    },
+    "Chọn file dữ liệu gõ tắt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a macro data file"
+          }
+        }
+      }
+    },
+    "Chọn nhanh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick pick"
+          }
+        }
+      }
+    },
+    "Chọn nơi lưu dữ liệu gõ tắt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose where to save the macro data"
+          }
+        }
+      }
+    },
+    "Chọn ứng dụng để bật hỗ trợ Trợ năng (Accessibility)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose an app to turn on Accessibility support for"
+          }
+        }
+      }
+    },
+    "Chọn ứng dụng để loại trừ (mkey sẽ không xử lý phím trong ứng dụng đó)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose an app to exclude (MKey won't process keystrokes in it)"
+          }
+        }
+      }
+    },
+    "Chữ hoa / chữ thường" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letter case"
+          }
+        }
+      }
+    },
+    "Clipboard" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clipboard"
+          }
+        }
+      }
+    },
+    "Clipboard từ trình quản lý mật khẩu và ứng dụng nhạy cảm sẽ không được lưu vào lịch sử." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clipboard content from password managers and sensitive apps is never saved to history."
+          }
+        }
+      }
+    },
+    "CÀI ĐẶT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SETTINGS"
+          }
+        }
+      }
+    },
+    "Cài đặt mặc định" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Defaults"
+          }
+        }
+      }
+    },
+    "Có" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes"
+          }
+        }
+      }
+    },
+    "Có thể dùng riêng tổ hợp phím chức năng, ví dụ ⌃⇧ (Control+Shift): bấm giữ rồi thả ra để ghi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier keys alone also work, e.g. ⌃⇧ (Control+Shift): press and hold them, then release to record."
+          }
+        }
+      }
+    },
+    "Công cụ chuyển mã" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversion Tool"
+          }
+        }
+      }
+    },
+    "Công cụ chuyển mã…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversion Tool…"
+          }
+        }
+      }
+    },
+    "Cấp quyền Trợ năng…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grant Accessibility Permission…"
+          }
+        }
+      }
+    },
+    "Cần quyền Trợ năng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs Accessibility"
+          }
+        }
+      }
+    },
+    "Cập nhật" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates"
+          }
+        }
+      }
+    },
+    "Cập nhật tự động được tắt trong bản phát triển." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic updates are off in development builds."
+          }
+        }
+      }
+    },
+    "Cập nhật…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update…"
+          }
+        }
+      }
+    },
+    "Danh sách gõ tắt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macro list"
+          }
+        }
+      }
+    },
+    "Dán" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste"
+          }
+        }
+      }
+    },
+    "Dùng gõ tắt cả trong chế độ tiếng Anh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use macros in English mode too"
+          }
+        }
+      }
+    },
+    "Dấu thanh kiểu mới (oà, uý)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modern tone mark placement (oà, uý)"
+          }
+        }
+      }
+    },
+    "Dữ liệu gõ tắt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macro data"
+          }
+        }
+      }
+    },
+    "Event hook và engine C++ được tối ưu cho độ trễ thấp khi gõ." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An event hook and C++ engine tuned for low typing latency."
+          }
+        }
+      }
+    },
+    "File PDF: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF file: %@"
+          }
+        }
+      }
+    },
+    "File ảnh: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image file: %@"
+          }
+        }
+      }
+    },
+    "Ghim" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin"
+          }
+        }
+      }
+    },
+    "Ghim lên đầu — không bị trôi, không bị xoá khi dọn lịch sử" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin to top — stays put and survives clearing history"
+          }
+        }
+      }
+    },
+    "Ghim trên cùng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep on top"
+          }
+        }
+      }
+    },
+    "Giấy phép GPL v3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPL v3 license"
+          }
+        }
+      }
+    },
+    "Giới thiệu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
+          }
+        }
+      }
+    },
+    "Giới thiệu MKey" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About MKey"
+          }
+        }
+      }
+    },
+    "Giữ nguyên" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep as is"
+          }
+        }
+      }
+    },
+    "Gõ nhanh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick typing"
+          }
+        }
+      }
+    },
+    "Gõ nhanh Telex (cc→ch, gg→gi, …)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick Telex (cc→ch, gg→gi, …)"
+          }
+        }
+      }
+    },
+    "Gõ tắt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macros"
+          }
+        }
+      }
+    },
+    "Gõ tắt…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macros…"
+          }
+        }
+      }
+    },
+    "Gửi phím từng bước (chậm nhưng tương thích cao)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send keys step by step (slower but more compatible)"
+          }
+        }
+      }
+    },
+    "Hiện biểu tượng ở Dock" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show icon in Dock"
+          }
+        }
+      }
+    },
+    "Hiện bảng điều khiển khi khởi động" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show settings at launch"
+          }
+        }
+      }
+    },
+    "Hiệu năng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Performance"
+          }
+        }
+      }
+    },
+    "Hoa Mỗi Đầu Từ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capitalize Each Word"
+          }
+        }
+      }
+    },
+    "Hoa chữ cái đầu câu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sentence case"
+          }
+        }
+      }
+    },
+    "Huỷ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Hãy lưu công việc trong ứng dụng này trước khi tiếp tục để tránh mất dữ liệu chưa lưu.\n\nMKey sẽ yêu cầu ứng dụng thoát. Nếu ứng dụng hỏi lưu dữ liệu, hãy xử lý hộp thoại đó trước khi đóng." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save your work in this app before continuing so you don't lose unsaved changes.\n\nMKey will ask the app to quit. If the app asks whether to save, answer that dialog before it closes."
+          }
+        }
+      }
+    },
+    "Hãy rời ô mật khẩu hoặc đóng cửa sổ đăng nhập của “%@”. %@Nếu vẫn bị chặn, hãy thoát rồi mở lại ứng dụng này. MKey sẽ tự hoạt động lại khi Secure Input tắt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave the password field or close the sign-in window in “%@”. %@If typing is still blocked, quit and reopen this app. MKey resumes on its own once Secure Input turns off."
+          }
+        }
+      }
+    },
+    "Hãy rời ô mật khẩu hoặc đóng cửa sổ đăng nhập. MKey sẽ tự hoạt động lại khi Secure Input tắt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave the password field or close the sign-in window. MKey resumes on its own once Secure Input turns off."
+          }
+        }
+      }
+    },
+    "Hãy sao chép một đoạn văn bản để chuyển đổi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy some text to convert."
+          }
+        }
+      }
+    },
+    "Hình ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image"
+          }
+        }
+      }
+    },
+    "Hình ảnh %@×%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image %@×%@"
+          }
+        }
+      }
+    },
+    "Hệ thống" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
+          }
+        }
+      }
+    },
+    "Hỗ trợ Spotlight, Raycast, Alfred và cấu hình riêng từng ứng dụng." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Works with Spotlight, Raycast and Alfred, with per-app settings."
+          }
+        }
+      }
+    },
+    "Hỗ trợ Trợ năng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accessibility support"
+          }
+        }
+      }
+    },
+    "Hủy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "IN HOA TOÀN BỘ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ALL UPPERCASE"
+          }
+        }
+      }
+    },
+    "Khác" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        }
+      }
+    },
+    "Khôi phục mặc định" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Defaults"
+          }
+        }
+      }
+    },
+    "Khôi phục phím nếu từ sai chính tả" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore keystrokes for misspelled words"
+          }
+        }
+      }
+    },
+    "Khôi phục toàn bộ cài đặt về mặc định." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore all settings to their defaults."
+          }
+        }
+      }
+    },
+    "Không" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No"
+          }
+        }
+      }
+    },
+    "Không có dữ liệu trong clipboard!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The clipboard is empty!"
+          }
+        }
+      }
+    },
+    "Không có dữ liệu trong clipboard. Hãy sao chép một đoạn văn bản trước." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The clipboard is empty. Copy some text first."
+          }
+        }
+      }
+    },
+    "Không có mục nào khớp với “%@”." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing matches “%@”."
+          }
+        }
+      }
+    },
+    "Không lưu được dữ liệu lên iCloud Drive." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save data to iCloud Drive."
+          }
+        }
+      }
+    },
+    "Không thể cập nhật tại vị trí này." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MKey can't be updated from this location."
+          }
+        }
+      }
+    },
+    "Không thể tạo thư mục đồng bộ trong iCloud Drive." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't create the sync folder in iCloud Drive."
+          }
+        }
+      }
+    },
+    "Không tìm thấy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No results"
+          }
+        }
+      }
+    },
+    "Không tìm thấy iCloud Drive trên máy này." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Drive isn't available on this Mac."
+          }
+        }
+      }
+    },
+    "Không tìm thấy từ tắt \"%@\" trong danh sách." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The abbreviation \"%@\" isn't in the list."
+          }
+        }
+      }
+    },
+    "Không đọc được dữ liệu từ iCloud Drive." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't read data from iCloud Drive."
+          }
+        }
+      }
+    },
+    "Khởi động" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startup"
+          }
+        }
+      }
+    },
+    "Khởi động cùng macOS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open at login"
+          }
+        }
+      }
+    },
+    "Khởi động lại" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart"
+          }
+        }
+      }
+    },
+    "Khởi động lại MKey để dùng ngôn ngữ mới." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart MKey to use the new language."
+          }
+        }
+      }
+    },
+    "Khởi động lại Mật khẩu iCloud" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart iCloud Passwords"
+          }
+        }
+      }
+    },
+    "Kiểm tra chính tả" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check spelling"
+          }
+        }
+      }
+    },
+    "Kiểm tra cập nhật" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check for Updates"
+          }
+        }
+      }
+    },
+    "Kiểm tra cập nhật…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check for Updates…"
+          }
+        }
+      }
+    },
+    "Kiểm tra lại" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Again"
+          }
+        }
+      }
+    },
+    "Kiểm tra lần cuối: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last checked: %@"
+          }
+        }
+      }
+    },
+    "Kiểm tra ngay" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Now"
+          }
+        }
+      }
+    },
+    "Kiểu gõ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Input Method"
+          }
+        }
+      }
+    },
+    "Kêu beep khi chuyển chế độ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beep when switching modes"
+          }
+        }
+      }
+    },
+    "Kích thước và vị trí cửa sổ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Window size and position"
+          }
+        }
+      }
+    },
+    "Kết quả đã được lưu trong clipboard." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The result is on the clipboard."
+          }
+        }
+      }
+    },
+    "Loại bỏ dấu thanh (tiếng Việt → khong dau)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove diacritics (tiếng Việt → tieng Viet)"
+          }
+        }
+      }
+    },
+    "Lịch sử" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "History"
+          }
+        }
+      }
+    },
+    "Lịch sử Clipboard" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clipboard History"
+          }
+        }
+      }
+    },
+    "MKey" : {
+      "shouldTranslate" : false
+    },
+    "MKey cần quyền Trợ năng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MKey needs Accessibility permission"
+          }
+        }
+      }
+    },
+    "MKey cần quyền Trợ năng (Accessibility) để gõ tiếng Việt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MKey needs Accessibility permission to type Vietnamese."
+          }
+        }
+      }
+    },
+    "MKey không hỗ trợ yêu cầu thoát tiến trình này. Hãy làm theo hướng dẫn trong thông báo Secure Input." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MKey can't ask this process to quit. Follow the steps in the Secure Input notice."
+          }
+        }
+      }
+    },
+    "MKey không tắt được tiến trình %@. Hãy mở Activity Monitor, tìm tiến trình này và bấm Thoát, hoặc thoát trình duyệt rồi mở lại." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MKey couldn't stop the %@ process. Open Activity Monitor, find the process and quit it, or quit and reopen your browser."
+          }
+        }
+      }
+    },
+    "MKey đang nhận phím bình thường." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MKey is receiving keystrokes normally."
+          }
+        }
+      }
+    },
+    "MKey đang thử kết nối lại để nhận phím. Nếu tình trạng kéo dài, hãy kiểm tra quyền Trợ năng trong Cài đặt hệ thống." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MKey is reconnecting to receive keystrokes. If this persists, check the Accessibility permission in System Settings."
+          }
+        }
+      }
+    },
+    "MKey — Bộ gõ Tiếng Việt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MKey — Vietnamese Input Method"
+          }
+        }
+      }
+    },
+    "Mã nguồn OpenKey" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenKey source code"
+          }
+        }
+      }
+    },
+    "Mật khẩu iCloud (tiện ích trình duyệt)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Passwords (browser extension)"
+          }
+        }
+      }
+    },
+    "Mặc định: ⌃V. Cần ít nhất một phím chức năng kèm một phím chữ." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default: ⌃V. Use at least one modifier key plus a letter key."
+          }
+        }
+      }
+    },
+    "Mở Cài đặt hệ thống" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open System Settings"
+          }
+        }
+      }
+    },
+    "Mục đã ghim (biểu tượng 📌 trong bảng lịch sử, phím tắt ⌘P) luôn nằm trên cùng, không bị trôi khi vượt số mục tối đa và được giữ lại khi xoá lịch sử. Di chuột lên mục hình ảnh để xem trước phóng to." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pinned items (📌 in the history panel, shortcut ⌘P) always stay at the top, never drop off when the maximum is reached, and are kept when you clear history. Hover over an image to see a larger preview."
+          }
+        }
+      }
+    },
+    "Ngôn ngữ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        }
+      }
+    },
+    "Ngôn ngữ giao diện" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interface language"
+          }
+        }
+      }
+    },
+    "Nhấn tổ hợp phím..." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press shortcut…"
+          }
+        }
+      }
+    },
+    "Nhập từ file…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from File…"
+          }
+        }
+      }
+    },
+    "Nếu bạn vừa dùng tiện ích Mật khẩu iCloud trên trình duyệt, hãy thử “%@” trước. " : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you just used the iCloud Passwords browser extension, try “%@” first. "
+          }
+        }
+      }
+    },
+    "Nội dung thay thế" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replacement"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Phiên bản %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        }
+      }
+    },
+    "Phiên bản %@ đã sẵn sàng." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@ is available."
+          }
+        }
+      }
+    },
+    "Phiên bản hiện tại %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current version: %@."
+          }
+        }
+      }
+    },
+    "Phiên đăng nhập macOS (loginwindow) đang giữ Secure Input. Hãy hoàn tất đăng nhập hoặc mở khóa macOS. Nếu vẫn bị chặn sau khi đã vào màn hình làm việc, hãy lưu công việc rồi đăng xuất và đăng nhập lại. MKey sẽ tự hoạt động lại khi Secure Input tắt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The macOS login session (loginwindow) is holding Secure Input. Finish signing in or unlock your Mac. If typing is still blocked once you reach the desktop, save your work, then log out and log back in. MKey resumes on its own once Secure Input turns off."
+          }
+        }
+      }
+    },
+    "Phát triển bởi **Anh Tuấn** · © 2026" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Developed by **Anh Tuấn** · © 2026"
+          }
+        }
+      }
+    },
+    "Phím chuyển chế độ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode switch shortcut"
+          }
+        }
+      }
+    },
+    "Phím tắt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shortcut"
+          }
+        }
+      }
+    },
+    "Phím tắt chuyển nhanh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick convert shortcut"
+          }
+        }
+      }
+    },
+    "Phụ âm cuối nhanh (g→ng, h→nh, k→ch)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick final consonants (g→ng, h→nh, k→ch)"
+          }
+        }
+      }
+    },
+    "Phụ âm đầu nhanh (f→ph, j→gi, w→qu)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick initial consonants (f→ph, j→gi, w→qu)"
+          }
+        }
+      }
+    },
+    "Sang bảng mã" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To"
+          }
+        }
+      }
+    },
+    "Sao chép văn bản cần chuyển vào clipboard rồi bấm Chuyển mã." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy the text you want to convert, then click Convert Clipboard."
+          }
+        }
+      }
+    },
+    "Sao chép văn bản hoặc hình ảnh để bắt đầu lưu lịch sử." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy text or images to start building your history."
+          }
+        }
+      }
+    },
+    "Secure Input đang bật" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secure Input is on"
+          }
+        }
+      }
+    },
+    "Secure Input đang chặn bộ gõ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secure Input is blocking typing"
+          }
+        }
+      }
+    },
+    "Secure Input: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secure Input: %@"
+          }
+        }
+      }
+    },
+    "Sẵn sàng đồng bộ qua iCloud Drive." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready to sync via iCloud Drive."
+          }
+        }
+      }
+    },
+    "Số mục tối đa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum items"
+          }
+        }
+      }
+    },
+    "Sử dụng engine gõ tiếng Việt từ dự án mã nguồn mở OpenKey (© Tuyen Mai)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uses the Vietnamese typing engine from the open-source OpenKey project (© Tuyen Mai)"
+          }
+        }
+      }
+    },
+    "Sửa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update"
+          }
+        }
+      }
+    },
+    "Sửa lỗi gợi ý của trình duyệt và Excel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fix autocomplete issues in browsers and Excel"
+          }
+        }
+      }
+    },
+    "Telex, VNI, bảng mã phổ biến và các tuỳ chọn chính tả." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telex, VNI, popular character sets and spelling options."
+          }
+        }
+      }
+    },
+    "Thoát MKey" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit MKey"
+          }
+        }
+      }
+    },
+    "Thoát ứng dụng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit App"
+          }
+        }
+      }
+    },
+    "Thoát ứng dụng…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit App…"
+          }
+        }
+      }
+    },
+    "Thoát “%@”?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit “%@”?"
+          }
+        }
+      }
+    },
+    "Thêm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add"
+          }
+        }
+      }
+    },
+    "Thêm / sửa gõ tắt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add / edit macro"
+          }
+        }
+      }
+    },
+    "Thêm ứng dụng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add App"
+          }
+        }
+      }
+    },
+    "Thông báo khi chuyển mã xong" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notify when conversion finishes"
+          }
+        }
+      }
+    },
+    "Thư mục: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder: %@"
+          }
+        }
+      }
+    },
+    "Tiến trình nền của tiện ích Mật khẩu iCloud trên trình duyệt (%@, PID %@) đang giữ Secure Input, thường sau khi tự điền mật khẩu. %@ MKey sẽ tự hoạt động lại khi Secure Input tắt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The background process of the iCloud Passwords browser extension (%@, PID %@) is holding Secure Input, usually after autofilling a password. %@ MKey resumes on its own once Secure Input turns off."
+          }
+        }
+      }
+    },
+    "Tiếng Việt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vietnamese"
+          }
+        }
+      }
+    },
+    "Tiện ích Mật khẩu iCloud trên trình duyệt vẫn giữ Secure Input sau khi tự điền mật khẩu. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The iCloud Passwords browser extension is still holding Secure Input after autofilling a password. %@"
+          }
+        }
+      }
+    },
+    "Tiện ích hằng ngày" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everyday tools"
+          }
+        }
+      }
+    },
+    "Trong các ứng dụng này, mkey bỏ qua hoàn toàn — gõ như khi chưa cài (phù hợp terminal, IDE, game…). Khác với “nhớ chế độ theo app”: loại trừ là tắt cứng, luôn ưu tiên." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MKey ignores these apps completely — typing works as if it weren't installed (handy for terminals, IDEs, games…). Unlike “remember input mode for each app”, exclusion is a hard off switch and always wins."
+          }
+        }
+      }
+    },
+    "Trạng thái bộ gõ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Input status"
+          }
+        }
+      }
+    },
+    "Tuỳ chọn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Options"
+          }
+        }
+      }
+    },
+    "Tìm trong lịch sử…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search history…"
+          }
+        }
+      }
+    },
+    "Tương thích" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compatibility"
+          }
+        }
+      }
+    },
+    "Tương thích bố cục bàn phím khác QWERTY" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support non-QWERTY keyboard layouts"
+          }
+        }
+      }
+    },
+    "Tương thích nâng cao" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advanced compatibility"
+          }
+        }
+      }
+    },
+    "Tương thích ứng dụng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App compatibility"
+          }
+        }
+      }
+    },
+    "Tạm tắt kiểm tra chính tả bằng phím ⌃" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporarily turn off spell checking with ⌃"
+          }
+        }
+      }
+    },
+    "Tạm tắt mkey bằng phím ⌘" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporarily turn off MKey with ⌘"
+          }
+        }
+      }
+    },
+    "Tắt Tiếng Việt khi dùng bàn phím ngôn ngữ khác" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn off Vietnamese while another language's keyboard is in use"
+          }
+        }
+      }
+    },
+    "Tắt mkey cho %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disable MKey for %@"
+          }
+        }
+      }
+    },
+    "Tắt tự động ẩn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn off auto-hide"
+          }
+        }
+      }
+    },
+    "Tổ hợp phím" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shortcut"
+          }
+        }
+      }
+    },
+    "Từ bảng mã" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From"
+          }
+        }
+      }
+    },
+    "Từ tắt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbreviation"
+          }
+        }
+      }
+    },
+    "Tự bỏ qua trong Adobe/Affinity để không hiện ký tự lỗi (ô vuông ✕)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skipped automatically in Adobe and Affinity apps to avoid broken characters (✕ boxes)."
+          }
+        }
+      }
+    },
+    "Tự hoa theo từ gốc (btw→by the way, Btw→By the way)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Match the abbreviation's capitalization (btw→by the way, Btw→By the way)"
+          }
+        }
+      }
+    },
+    "Tự nhớ bảng mã theo từng ứng dụng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remember character set for each app"
+          }
+        }
+      }
+    },
+    "Tự nhớ chế độ gõ theo từng ứng dụng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remember input mode for each app"
+          }
+        }
+      }
+    },
+    "Tự viết hoa chữ đầu câu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capitalize the first letter of each sentence"
+          }
+        }
+      }
+    },
+    "Tự động kiểm tra cập nhật" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatically check for updates"
+          }
+        }
+      }
+    },
+    "Tự động tải và cài đặt khi thoát" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatically download and install on quit"
+          }
+        }
+      }
+    },
+    "Tự động ẩn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide automatically"
+          }
+        }
+      }
+    },
+    "Unicode dựng sẵn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unicode (precomposed)"
+          }
+        }
+      }
+    },
+    "Unicode tổ hợp" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unicode (decomposed)"
+          }
+        }
+      }
+    },
+    "Vừa xong" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Just now"
+          }
+        }
+      }
+    },
+    "Xem cách khôi phục…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Recovery Steps…"
+          }
+        }
+      }
+    },
+    "Xoá" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "Xoá lịch sử" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear History"
+          }
+        }
+      }
+    },
+    "Xoá mục này khỏi lịch sử" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove this item from history"
+          }
+        }
+      }
+    },
+    "Xoá toàn bộ lịch sử (giữ lại các mục đã ghim)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear all history (pinned items are kept)"
+          }
+        }
+      }
+    },
+    "Xoá tất cả" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear All"
+          }
+        }
+      }
+    },
+    "Xuất ra file…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export to File…"
+          }
+        }
+      }
+    },
+    "Xóa khỏi danh sách" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from List"
+          }
+        }
+      }
+    },
+    "Xóa phím tắt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear Shortcut"
+          }
+        }
+      }
+    },
+    "Xóa ứng dụng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove App"
+          }
+        }
+      }
+    },
+    "Yêu cầu quyền Trợ năng (Accessibility)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accessibility permission required"
+          }
+        }
+      }
+    },
+    "in thường toàn bộ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "all lowercase"
+          }
+        }
+      }
+    },
+    "macOS báo tiến trình “%@” (PID %@) đang giữ Secure Input. Hãy hoàn tất hoặc đóng cửa sổ đăng nhập. %@MKey sẽ tự hoạt động lại khi Secure Input tắt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS reports that the process “%@” (PID %@) is holding Secure Input. Finish or close the sign-in window. %@MKey resumes on its own once Secure Input turns off."
+          }
+        }
+      }
+    },
+    "macOS báo “%@” (PID %@) đang giữ Secure Input nên MKey tạm thời không nhận được phím. Hãy rời ô mật khẩu hoặc đóng cửa sổ đăng nhập của ứng dụng này. %@Nếu vẫn bị chặn, hãy thoát rồi mở lại “%@”. MKey sẽ tự hoạt động lại khi Secure Input tắt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS reports that “%@” (PID %@) is holding Secure Input, so MKey can't receive keystrokes for now. Leave the password field or close this app's sign-in window. %@If typing is still blocked, quit and reopen “%@”. MKey resumes on its own once Secure Input turns off."
+          }
+        }
+      }
+    },
+    "macOS đang bảo vệ việc nhập mật khẩu nên MKey tạm thời không nhận được phím. Hãy rời ô mật khẩu. Nếu vẫn bị chặn sau khi đăng nhập, hãy đóng cửa sổ đăng nhập hoặc thoát rồi mở lại ứng dụng vừa dùng. MKey sẽ tự hoạt động lại khi Secure Input tắt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS is protecting password entry, so MKey can't receive keystrokes for now. Leave the password field. If typing is still blocked after you sign in, close the sign-in window or quit and reopen the app you were using. MKey resumes on its own once Secure Input turns off."
+          }
+        }
+      }
+    },
+    "Đang chờ bạn bật quyền trong Cài đặt hệ thống..." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for you to grant permission in System Settings…"
+          }
+        }
+      }
+    },
+    "Đang khôi phục" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovering"
+          }
+        }
+      }
+    },
+    "Đang khôi phục bộ gõ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovering keyboard input"
+          }
+        }
+      }
+    },
+    "Đang kiểm tra cập nhật…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking for updates…"
+          }
+        }
+      }
+    },
+    "Đang lưu %lld mục" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld item saved"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld items saved"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Đang tải dữ liệu gõ tắt từ iCloud Drive…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading macros from iCloud Drive…"
+          }
+        }
+      }
+    },
+    "Đã có bản %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@ is available."
+          }
+        }
+      }
+    },
+    "Đã cập nhật từ iCloud Drive." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updated from iCloud Drive."
+          }
+        }
+      }
+    },
+    "Đã ghim" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pinned"
+          }
+        }
+      }
+    },
+    "Đã lưu danh sách gõ tắt lên iCloud Drive." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved macros to iCloud Drive."
+          }
+        }
+      }
+    },
+    "Đã sẵn sàng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready"
+          }
+        }
+      }
+    },
+    "Đóng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Đóng (Esc)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close (Esc)"
+          }
+        }
+      }
+    },
+    "Đăng nhập macOS (loginwindow)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS login (loginwindow)"
+          }
+        }
+      }
+    },
+    "Đảo chiều" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swap"
+          }
+        }
+      }
+    },
+    "Đặt lại" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset"
+          }
+        }
+      }
+    },
+    "Để MKey có thể nhận diện phím gõ và chuyển đổi thành chữ Tiếng Việt có dấu trực tiếp trên ứng dụng của bạn, macOS yêu cầu quyền Trợ năng." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To read your keystrokes and turn them into accented Vietnamese right in your apps, MKey needs Accessibility permission from macOS."
+          }
+        }
+      }
+    },
+    "Để cập nhật, hãy chuyển MKey vào Applications và mở lại ứng dụng." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To update, move MKey to the Applications folder and reopen it."
+          }
+        }
+      }
+    },
+    "Đồng bộ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sync"
+          }
+        }
+      }
+    },
+    "Đồng bộ danh sách gõ tắt qua iCloud Drive" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sync macros via iCloud Drive"
+          }
+        }
+      }
+    },
+    "Đồng bộ iCloud Drive đang tắt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Drive sync is off."
+          }
+        }
+      }
+    },
+    "Đồng bộ ngay" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sync Now"
+          }
+        }
+      }
+    },
+    "Ứng dụng giữ Secure Input đã thay đổi. MKey chưa gửi yêu cầu thoát. Hãy kiểm tra lại tên ứng dụng trong thông báo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app holding Secure Input has changed, so MKey didn't send the quit request. Check the app name in the notice again."
+          }
+        }
+      }
+    },
+    "Ứng dụng loại trừ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluded apps"
+          }
+        }
+      }
+    },
+    "Ứng dụng đã thoát, khởi động lại hoặc không còn xác định được. MKey chưa gửi yêu cầu thoát. Hãy kiểm tra lại thông báo Secure Input." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app has quit, restarted or can no longer be identified, so MKey didn't send the quit request. Check the Secure Input notice again."
+          }
+        }
+      }
+    },
+    "ứng dụng này" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "this app"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

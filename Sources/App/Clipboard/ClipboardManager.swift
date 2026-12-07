@@ -378,9 +378,10 @@ final class ClipboardManager: ObservableObject {
 
         let label: String
         if let rep = NSBitmapImageRep(data: png) {
-            label = "Hình ảnh \(rep.pixelsWide)×\(rep.pixelsHigh)"
+            // strings, not integers: localized integers get digit grouping (1,920)
+            label = String(localized: "Hình ảnh \(String(rep.pixelsWide))×\(String(rep.pixelsHigh))")
         } else {
-            label = "Hình ảnh"
+            label = String(localized: "Hình ảnh")
         }
         var next = items
         next.insert(ClipItem(imageFile: filename, label: label, source: source),
@@ -399,12 +400,12 @@ final class ClipboardManager: ObservableObject {
             let originalURL = originalURLs[0]
             var isDir: ObjCBool = false
             if FileManager.default.fileExists(atPath: originalURL.path, isDirectory: &isDir), isDir.boolValue {
-                label = "Thư mục: \(originalURL.lastPathComponent)"
+                label = String(localized: "Thư mục: \(originalURL.lastPathComponent)")
             } else if let type = UTType(filenameExtension: originalURL.pathExtension) {
                 if type.conforms(to: .image) {
-                    label = "File ảnh: \(originalURL.lastPathComponent)"
+                    label = String(localized: "File ảnh: \(originalURL.lastPathComponent)")
                 } else if type.conforms(to: .pdf) {
-                    label = "File PDF: \(originalURL.lastPathComponent)"
+                    label = String(localized: "File PDF: \(originalURL.lastPathComponent)")
                 } else {
                     label = "File: \(originalURL.lastPathComponent)"
                 }
@@ -415,7 +416,7 @@ final class ClipboardManager: ObservableObject {
             if count == 2 {
                 label = "\(originalURLs[0].lastPathComponent), \(originalURLs[1].lastPathComponent)"
             } else {
-                label = "\(originalURLs[0].lastPathComponent), \(originalURLs[1].lastPathComponent) và \(count - 2) tệp tin khác"
+                label = String(localized: "\(originalURLs[0].lastPathComponent), \(originalURLs[1].lastPathComponent) và \(count - 2) tệp tin khác")
             }
         }
 
