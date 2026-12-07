@@ -52,8 +52,8 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate {
     }
 
     var availabilityNotice: String? {
-        if !policy.enabled { return "Cập nhật tự động được tắt trong bản phát triển." }
-        if !installationIsEligible { return "Để cập nhật, hãy chuyển MKey vào Applications và mở lại ứng dụng." }
+        if !policy.enabled { return String(localized: "Cập nhật tự động được tắt trong bản phát triển.") }
+        if !installationIsEligible { return String(localized: "Để cập nhật, hãy chuyển MKey vào Applications và mở lại ứng dụng.") }
         return nil
     }
 
@@ -107,9 +107,9 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate {
                 guard let self, self.canCheckForUpdates,
                       self.controller.updater.canCheckForUpdates else { return }
                 guard self.installationIsEligible else {
-                    self.status = .failed(self.availabilityNotice ?? "Không thể cập nhật tại vị trí này.")
+                    self.status = .failed(self.availabilityNotice ?? String(localized: "Không thể cập nhật tại vị trí này."))
                     let alert = NSAlert()
-                    alert.messageText = "Chuyển MKey vào Applications"
+                    alert.messageText = String(localized: "Chuyển MKey vào Applications")
                     alert.informativeText = self.availabilityNotice ?? ""
                     alert.addButton(withTitle: "OK")
                     NSApp.activate(ignoringOtherApps: true)
@@ -125,7 +125,7 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate {
     func updater(_ updater: SPUUpdater, mayPerform updateCheck: SPUUpdateCheck) throws {
         guard policy.enabled, installationIsEligible else {
             throw NSError(domain: "vn.mkey.updates", code: 1, userInfo: [
-                NSLocalizedDescriptionKey: availabilityNotice ?? "Không thể cập nhật tại vị trí này."
+                NSLocalizedDescriptionKey: availabilityNotice ?? String(localized: "Không thể cập nhật tại vị trí này.")
             ])
         }
     }

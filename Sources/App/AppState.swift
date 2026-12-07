@@ -18,12 +18,12 @@ enum SettingsPage: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .typing: return "Bộ gõ"
-        case .macro: return "Gõ tắt"
-        case .convert: return "Chuyển mã"
-        case .clipboard: return "Clipboard"
-        case .system: return "Hệ thống"
-        case .about: return "Giới thiệu"
+        case .typing: return String(localized: "Bộ gõ")
+        case .macro: return String(localized: "Gõ tắt")
+        case .convert: return String(localized: "Chuyển mã")
+        case .clipboard: return String(localized: "Clipboard")
+        case .system: return String(localized: "Hệ thống")
+        case .about: return String(localized: "Giới thiệu")
         }
     }
 
@@ -44,7 +44,8 @@ final class AppState: ObservableObject {
     static let shared = AppState()
 
     static let inputTypeNames = ["Telex", "VNI", "Simple Telex 1", "Simple Telex 2"]
-    static let codeTableNames = ["Unicode dựng sẵn", "TCVN3 (ABC)", "VNI Windows", "Unicode tổ hợp", "Vietnamese Locale CP 1258"]
+    static let codeTableNames = [String(localized: "Unicode dựng sẵn"), "TCVN3 (ABC)", "VNI Windows",
+                                 String(localized: "Unicode tổ hợp"), "Vietnamese Locale CP 1258"]
 
     private let defaults = UserDefaults.standard
     private var suppressCallbacks = false

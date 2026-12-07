@@ -515,10 +515,10 @@ private struct ClipboardPickerView: View {
                     LazyVStack(spacing: 2) {
                         ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                             if index == 0, item.pinned {
-                                sectionLabel("Đã ghim", icon: "pin.fill")
+                                sectionLabel(String(localized: "Đã ghim"), icon: "pin.fill")
                             }
                             if index == firstUnpinned, firstUnpinned > 0 {
-                                sectionLabel("Lịch sử", icon: "clock")
+                                sectionLabel(String(localized: "Lịch sử"), icon: "clock")
                             }
                             PickerRow(index: index, item: item,
                                       isSelected: index == model.selection,
@@ -542,7 +542,7 @@ private struct ClipboardPickerView: View {
         }
     }
 
-    private func emptyState(icon: String, title: String, subtitle: String) -> some View {
+    private func emptyState(icon: String, title: LocalizedStringKey, subtitle: LocalizedStringKey) -> some View {
         VStack(spacing: 10) {
             Spacer()
             Image(systemName: icon)
@@ -575,7 +575,7 @@ private struct ClipboardPickerView: View {
         .padding(.bottom, 2)
     }
 
-    private func hint(_ key: String, _ label: String) -> some View {
+    private func hint(_ key: String, _ label: LocalizedStringKey) -> some View {
         HStack(spacing: 4) {
             Text(key)
                 .font(.caption.monospaced())
@@ -632,7 +632,7 @@ private struct PickerRow: View {
     @State private var previewTask: DispatchWorkItem?
 
     private var subtitle: String {
-        let app = item.sourceApp ?? "Khác"
+        let app = item.sourceApp ?? String(localized: "Khác")
         return "\(app) • \(PickerRow.relativeTime(item.date))"
     }
 
@@ -871,18 +871,18 @@ private struct PickerRow: View {
         .animation(.easeOut(duration: 0.12), value: hovering)
     }
 
-    /// Vietnamese relative time: "Vừa xong", "5 phút trước", "2 giờ trước", …
+    /// Relative time in the UI language: "Vừa xong", "5 phút trước", "2 giờ trước", …
     static func relativeTime(_ date: Date) -> String {
         let s = Int(Date().timeIntervalSince(date))
-        if s < 5 { return "Vừa xong" }
-        if s < 60 { return "\(s) giây trước" }
+        if s < 5 { return String(localized: "Vừa xong") }
+        if s < 60 { return String(localized: "\(s) giây trước") }
         let m = s / 60
-        if m < 60 { return "\(m) phút trước" }
+        if m < 60 { return String(localized: "\(m) phút trước") }
         let h = m / 60
-        if h < 24 { return "\(h) giờ trước" }
+        if h < 24 { return String(localized: "\(h) giờ trước") }
         let d = h / 24
-        if d < 7 { return "\(d) ngày trước" }
+        if d < 7 { return String(localized: "\(d) ngày trước") }
         let w = d / 7
-        return "\(w) tuần trước"
+        return String(localized: "\(w) tuần trước")
     }
 }

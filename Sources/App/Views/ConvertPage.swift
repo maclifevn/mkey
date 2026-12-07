@@ -61,8 +61,8 @@ struct ConvertPage: View {
                     Button("Chuyển mã clipboard") {
                         let ok = MKBridge.quickConvertClipboard()
                         resultMessage = ok
-                            ? "Chuyển mã thành công! Kết quả đã được lưu trong clipboard."
-                            : "Không có dữ liệu trong clipboard. Hãy sao chép một đoạn văn bản trước."
+                            ? String(localized: "Chuyển mã thành công! Kết quả đã được lưu trong clipboard.")
+                            : String(localized: "Không có dữ liệu trong clipboard. Hãy sao chép một đoạn văn bản trước.")
                     }
                     .buttonStyle(.borderedProminent)
                 }

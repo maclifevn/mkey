@@ -11,6 +11,7 @@ struct SystemPage: View {
     @EnvironmentObject private var state: AppState
     @ObservedObject private var updater = UpdateChecker.shared
     @State private var confirmReset = false
+    @State private var language = AppLanguage.current
 
     var body: some View {
         Form {
@@ -29,6 +30,27 @@ struct SystemPage: View {
                 if state.inputMonitoringStatus == .secureInput,
                    let owner = state.secureInputOwner, owner.hasSecureInputActions {
                     SecureInputQuitButton(owner: owner)
+                }
+            }
+
+            Section("Ngôn ngữ giao diện") {
+                Picker("Ngôn ngữ", selection: $language) {
+                    Text(verbatim: "Tiếng Việt").tag(AppLanguage.vietnamese)
+                    Text(verbatim: "English").tag(AppLanguage.english)
+                }
+                .onChange(of: language) { _, newValue in
+                    AppLanguage.save(newValue)
+                }
+                if language.rawValue != AppLanguage.active {
+                    HStack {
+                        Text("Khởi động lại MKey để dùng ngôn ngữ mới.")
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Khởi động lại") {
+                            AppLanguage.relaunch()
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
                 }
             }
 
@@ -96,8 +118,8 @@ struct SystemPage: View {
             Section {
                 AppBundleListEditor(
                     apps: $state.excludedApps,
-                    emptyHint: "Chưa có ứng dụng nào. Kéo thả ứng dụng vào đây, nhấn +, hoặc dùng menu \u{201C}Tắt mkey cho…\u{201D} trên thanh menu.",
-                    panelMessage: "Chọn ứng dụng để loại trừ (mkey sẽ không xử lý phím trong ứng dụng đó)"
+                    emptyHint: String(localized: "Chưa có ứng dụng nào. Kéo thả ứng dụng vào đây, nhấn +, hoặc dùng menu \u{201C}Tắt mkey cho…\u{201D} trên thanh menu."),
+                    panelMessage: String(localized: "Chọn ứng dụng để loại trừ (mkey sẽ không xử lý phím trong ứng dụng đó)")
                 )
             } header: {
                 Text("Ứng dụng loại trừ")
@@ -135,10 +157,10 @@ struct SystemPage: View {
 
     private var updateStatusText: String {
         switch updater.status {
-        case .idle:        return "Phiên bản hiện tại \(updater.currentVersion)."
-        case .checking:    return "Đang kiểm tra cập nhật…"
-        case .upToDate:    return "Bạn đang dùng bản mới nhất (\(updater.currentVersion))."
-        case .available(let info): return "Đã có bản \(info)."
+        case .idle:        return String(localized: "Phiên bản hiện tại \(updater.currentVersion).")
+        case .checking:    return String(localized: "Đang kiểm tra cập nhật…")
+        case .upToDate:    return String(localized: "Bạn đang dùng bản mới nhất (\(updater.currentVersion)).")
+        case .available(let info): return String(localized: "Đã có bản \(info).")
         case .failed(let msg):     return msg
         }
     }

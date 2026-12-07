@@ -168,7 +168,7 @@ struct TypingPage: View {
 
     private func addAppFromFinder() {
         let panel = NSOpenPanel()
-        panel.message = "Chọn ứng dụng để bật hỗ trợ Trợ năng (Accessibility)"
+        panel.message = String(localized: "Chọn ứng dụng để bật hỗ trợ Trợ năng (Accessibility)")
         panel.allowedContentTypes = [.application, .bundle]
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false

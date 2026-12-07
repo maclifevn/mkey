@@ -144,10 +144,10 @@ private struct StatusBadge: View {
 
     private var shortTitle: String {
         switch status {
-        case .ready: return "Đã sẵn sàng"
-        case .secureInput: return "Secure Input đang bật"
-        case .needsAccessibility: return "Cần quyền Trợ năng"
-        case .recovering: return "Đang khôi phục"
+        case .ready: return String(localized: "Đã sẵn sàng")
+        case .secureInput: return String(localized: "Secure Input đang bật")
+        case .needsAccessibility: return String(localized: "Cần quyền Trợ năng")
+        case .recovering: return String(localized: "Đang khôi phục")
         }
     }
 }

@@ -10,6 +10,14 @@ import AppKit
 import SwiftUI
 
 @main
+enum MkeyMain {
+    @MainActor static func main() {
+        // Before SwiftUI or AppKit look up any string.
+        AppLanguage.applyAtLaunch()
+        MkeyApp.main()
+    }
+}
+
 struct MkeyApp: App {
     @NSApplicationDelegateAdaptor(MkeyAppDelegate.self) private var appDelegate
     @StateObject private var state = AppState.shared
@@ -159,7 +167,7 @@ struct MenuContent: View {
         if let bid = state.frontAppBundleID {
             return bid.components(separatedBy: ".").last ?? bid
         }
-        return "ứng dụng này"
+        return String(localized: "ứng dụng này")
     }
 
     private func openWelcomeWindow() {
@@ -213,7 +221,11 @@ final class MkeyAppDelegate: NSObject, NSApplicationDelegate {
             askForAccessibility()
         }
 
-        if state.showUIOnStartup || !state.accessibilityGranted {
+        // Reopened after an interface language change: show where it was made.
+        let relaunchedForLanguage = CommandLine.arguments.contains(AppLanguage.showSettingsArgument)
+        if relaunchedForLanguage { state.selectedPage = .system }
+
+        if state.showUIOnStartup || !state.accessibilityGranted || relaunchedForLanguage {
             // delay until the MenuBarExtra label is installed and can route the request
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
                 self?.openSettingsWindow()
@@ -281,8 +293,8 @@ final class MkeyAppDelegate: NSObject, NSApplicationDelegate {
             Task { @MainActor in
                 guard MKBridge.convertAlertWhenCompleted || !success else { return }
                 let alert = NSAlert()
-                alert.messageText = success ? "Chuyển mã thành công!" : "Không có dữ liệu trong clipboard!"
-                alert.informativeText = success ? "Kết quả đã được lưu trong clipboard." : "Hãy sao chép một đoạn văn bản để chuyển đổi."
+                alert.messageText = success ? String(localized: "Chuyển mã thành công!") : String(localized: "Không có dữ liệu trong clipboard!")
+                alert.informativeText = success ? String(localized: "Kết quả đã được lưu trong clipboard.") : String(localized: "Hãy sao chép một đoạn văn bản để chuyển đổi.")
                 alert.addButton(withTitle: "OK")
                 alert.window.level = .statusBar
                 alert.runModal()

@@ -1,6 +1,7 @@
 name: mkey
 options:
   bundleIdPrefix: vn.mkey
+  developmentLanguage: vi
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
@@ -20,6 +21,10 @@ settings:
     CODE_SIGN_STYLE: Manual
     DEVELOPMENT_TEAM: ""
     ENABLE_HARDENED_RUNTIME: NO
+    # UI strings are keyed by their Vietnamese source text; English lives in
+    # Sources/Support/Localizable.xcstrings.
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
   configs:
     Release:
       # Use the same Developer ID as MFinder so updates keep a stable identity
@@ -61,6 +66,7 @@ targets:
       - path: Sources/Support
         includes:
           - "Assets.xcassets"
+          - "Localizable.xcstrings"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: vn.mkey.app

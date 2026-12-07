@@ -35,8 +35,23 @@ open mkey.xcodeproj
 | `Sources/Engine` | Engine gõ tiếng Việt C++ (kế thừa OpenKey, **không sửa trừ khi cần**) |
 | `Sources/Platform` | Cầu nối ObjC++: `MKEngineHook.mm` (CGEventTap), `MKBridge` (facade cho Swift) |
 | `Sources/App` | Giao diện SwiftUI: menu bar, cửa sổ cài đặt, `AppState` |
-| `Sources/Support` | Info.plist, entitlements, bridging header, asset icon |
+| `Sources/Support` | Info.plist, entitlements, bridging header, asset icon, `Localizable.xcstrings` |
 | `scripts/make_icon.swift` | Sinh app icon từ logo |
+
+## Chuỗi giao diện và bản dịch
+
+Giao diện viết bằng tiếng Việt; chuỗi tiếng Việt chính là khoá tra cứu, bản dịch
+tiếng Anh nằm trong `Sources/Support/Localizable.xcstrings`.
+
+- Chuỗi literal trong `Text`, `Button`, `Toggle`, `Section`… tự được dịch.
+- Chuỗi đưa qua biến `String` (thông báo, `NSAlert`, trạng thái…) phải bọc
+  `String(localized: "…")`. Số nguyên cần hiện nguyên dạng (PID, kích thước)
+  thì chèn dưới dạng `String(n)` để không bị thêm dấu phân cách hàng nghìn.
+- Build trong Xcode sẽ thêm khoá mới vào catalog; chỉ cần điền bản dịch tiếng Anh.
+  Chuỗi chưa dịch vẫn hiện tiếng Việt.
+- MKey luôn chạy tiếng Việt, kể cả khi macOS dùng tiếng Anh (`AppLanguage.applyAtLaunch()`);
+  tiếng Anh chỉ bật khi người dùng chọn English. Để thử nhanh giao diện tiếng Anh,
+  chạy app với tham số `-AppleLanguages '(en)'`.
 
 ## Giấy phép
 

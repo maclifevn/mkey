@@ -53,8 +53,8 @@ struct PasswordsHelperProcess: Equatable {
 /// password. Ending it releases Secure Input, and the browser starts a new one
 /// the next time the extension is used.
 enum PasswordsHelper {
-    static let displayName = "Mật khẩu iCloud (tiện ích trình duyệt)"
-    static let restartTitle = "Khởi động lại Mật khẩu iCloud"
+    static let displayName = String(localized: "Mật khẩu iCloud (tiện ích trình duyệt)")
+    static let restartTitle = String(localized: "Khởi động lại Mật khẩu iCloud")
     static let executableName = "PasswordManagerBrowserExtensionHelper"
 
     /// The helper ships in the system's app cryptex. The path may be reported
@@ -166,7 +166,7 @@ enum SecureInputOwnerResolver {
         let name = (app?.localizedName ?? processName)?.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let name, !name.isEmpty else { return nil }
         return SecureInputOwner(processIdentifier: pid,
-                                name: isLoginWindow ? "Đăng nhập macOS (loginwindow)" : name,
+                                name: isLoginWindow ? String(localized: "Đăng nhập macOS (loginwindow)") : name,
                                 isApplication: app != nil && app?.activationPolicy != .prohibited,
                                 isLoginWindow: isLoginWindow,
                                 passwordsHelpers: helpers)
